@@ -10,5 +10,6 @@ Folio.iml
 /dist/
 
 # Facebook tokens never live in the repo
-fb_page_token
+fb_*token*
+fb_app_secret
 *.token
