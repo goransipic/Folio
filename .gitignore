@@ -8,3 +8,7 @@ Folio.iml
 .editorconfig
 .gitattributes
 /dist/
+
+# Facebook tokens never live in the repo
+fb_page_token
+*.token
