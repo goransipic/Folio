@@ -1,21 +1,18 @@
 #!/usr/bin/env node
-// Publish posts to our Facebook Pages (Folio Dizajn, SaljiDalje) through the Graph API.
+// Publish posts to the Folio Dizajn Facebook Page through the Graph API.
 //
 // Tokens are read from files outside the repo, never from the command line or the repo:
-//   ~/.config/folio/fb_page_token              Folio Dizajn Page token
-//   ~/.config/folio/fb_page_token_saljidalje   SaljiDalje Page token
+//   ~/.config/folio/fb_page_token   Folio Dizajn Page token
 //   ~/.config/folio/fb_user_token              short-lived user token, input for `extend`
 //   ~/.config/folio/fb_app_secret              App Secret of the "Folio poster" app
 //
-// Usage (--page defaults to folio):
-//   node scripts/facebook/fb.js check [--page folio|saljidalje]
-//   node scripts/facebook/fb.js post [posts.json] [--page ...]            # dry run
-//   node scripts/facebook/fb.js post [posts.json] [--page ...] --publish
-//   node scripts/facebook/fb.js extend    # turn fb_user_token into non-expiring Page
-//                                         # tokens for every Page it can reach
+// Usage:
+//   node scripts/facebook/fb.js check
+//   node scripts/facebook/fb.js post [posts.json]            # dry run
+//   node scripts/facebook/fb.js post [posts.json] --publish
+//   node scripts/facebook/fb.js extend    # turn fb_user_token into a non-expiring Page token
 //
-// Without a posts file, each Page uses its own: posts.json (folio),
-// posts-saljidalje.json (saljidalje).
+// Without a posts file argument, scripts/facebook/posts.json is used.
 //
 // posts.json is an array of:
 //   { "message": "...", "link": "https://...", "image": "assets/images/x.png",
@@ -36,12 +33,6 @@ const PAGES = {
     name: 'Folio Dizajn',
     tokenFile: path.join(CONFIG_DIR, 'fb_page_token'),
     posts: path.join(__dirname, 'posts.json'),
-  },
-  saljidalje: {
-    id: '1217416128120089',
-    name: 'SaljiDalje',
-    tokenFile: path.join(CONFIG_DIR, 'fb_page_token_saljidalje'),
-    posts: path.join(__dirname, 'posts-saljidalje.json'),
   },
 };
 const USER_TOKEN_FILE = path.join(CONFIG_DIR, 'fb_user_token');
@@ -205,7 +196,7 @@ async function post(page, file, publish) {
   if (cmd === 'check') return check(page);
   if (cmd === 'extend') return extend();
   if (cmd === 'post') return post(page, args[0] || page.posts, publish);
-  console.log('Usage: node scripts/facebook/fb.js check | extend | post [posts.json] [--page folio|saljidalje] [--publish]');
+  console.log('Usage: node scripts/facebook/fb.js check | extend | post [posts.json] [--publish]');
 })().catch((e) => {
   console.error(e.message);
   process.exit(1);
