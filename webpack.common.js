@@ -3,6 +3,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 const fs = require("fs");
 const lang = require('./webpack.common-values.js');
+const {loadBlog, BlogSitemapPlugin} = require('./webpack.blog.js');
 
 const languages = lang.languages;
 
@@ -12,7 +13,7 @@ const BUILD_ID = Date.now().toString(36);
 // Clear Node's require cache and re-load the JSON
 const loadJson = (lang) => {
   const filePath = path.resolve(__dirname, 'i18n', `${lang}.json`);
-  return {...JSON.parse(fs.readFileSync(filePath, 'utf-8')), buildId: BUILD_ID};
+  return {...JSON.parse(fs.readFileSync(filePath, 'utf-8')), buildId: BUILD_ID, blogPosts: loadBlog(lang)};
 };
 
 // Static assets to copy
@@ -115,6 +116,28 @@ module.exports = {
       templateParameters: {target: name},
       chunks: [],
     })),
+    // Blog: an index page and one page per live article, for languages that have articles
+    ...languages.filter(lang => loadBlog(lang).length).flatMap(lang => [
+      new HtmlWebpackPlugin({
+        filename: pageFile(lang, 'blog'),
+        template: './templates/blog.hbs',
+        templateParameters: () => loadJson(lang),
+        chunks: [],
+      }),
+      ...loadBlog(lang).map(post => new HtmlWebpackPlugin({
+        filename: lang === 'hr' ? post.url : `${lang}/${post.url}`,
+        template: './templates/article.hbs',
+        templateParameters: () => {
+          const json = loadJson(lang);
+          const posts = json.blogPosts;
+          const i = posts.findIndex(p => p.slug === post.slug);
+          const related = posts.filter(p => p.slug !== post.slug && p.category === post.category)
+            .concat(posts.filter(p => p.slug !== post.slug && p.category !== post.category)).slice(0, 3);
+          return {...json, post: posts[i], related};
+        },
+        chunks: [],
+      })),
+    ]),
     // GitHub Pages serves the root 404.html for every missing URL, so only the Croatian one is built
     new HtmlWebpackPlugin({
       filename: '404.html',
@@ -130,6 +153,7 @@ module.exports = {
     })),
     // Copy localized static files
     new CopyPlugin({ patterns }),
+    new BlogSitemapPlugin(),
   ],
 };
 

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang={{lang}}>
+{{> header title=post.pageTitle description=post.excerpt canonical=post.canonical ogImage=post.imageAbs ogImageSize=1080 ogType="article"}}
+
+<body>
+
+<!-- Pre loader -->
+{{> preloader}}
+
+<!-- Search START -->
+{{> search-start}}
+<!-- Search END -->
+
+<!-- =======================
+Header START -->
+{{> header-start dark=true}}
+<!-- =======================
+Header END -->
+
+<!-- **************** MAIN CONTENT START **************** -->
+<main>
+
+  <!-- =======================
+  Article START -->
+  <section>
+    <div class="container">
+      <div class="row justify-content-center">
+        <article class="col-lg-8 blog-article">
+          <nav aria-label="breadcrumb" class="mb-4">
+            <a href="{{@root.urls.blog}}" class="small"><i class="bi bi-arrow-left me-1"></i>{{blogPage.back}}</a>
+          </nav>
+          <div class="small mb-3">
+            <span class="text-primary fw-bold text-uppercase">{{post.category}}</span>
+            <span class="text-muted ms-2">{{post.dateLabel}}</span>
+            <span class="text-muted ms-2"><i class="bi bi-clock me-1"></i>{{post.readMinutes}} {{blogPage.minutes}}</span>
+          </div>
+          <h1 class="display-6 mb-4">{{post.title}}</h1>
+          <p class="lead">{{post.excerpt}}</p>
+          <img src="{{post.image}}" class="img-fluid rounded-3 my-4 blog-article-img" alt="{{post.title}}" width="1080" height="1080">
+
+          {{{post.html}}}
+
+          <!-- Call to action -->
+          <div class="card card-body bg-dark text-white mt-5 p-4 p-sm-5">
+            <h2 class="h4 text-white mb-2">{{blogPage.ctaTitle}}</h2>
+            <p class="mb-4">{{blogPage.ctaText}}</p>
+            <div>
+              <a href="{{post.cta}}" class="btn btn-primary mb-0 me-3">{{blogPage.ctaButton}}</a>
+              <a href="{{landing.phoneHref}}" class="text-white"><i class="bi bi-telephone me-1"></i><u>{{office1_phone}}</u></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      {{#if related}}
+      <!-- More articles -->
+      <div class="row justify-content-center mt-6">
+        <div class="col-lg-10">
+          <h2 class="h4 mb-4">{{blogPage.more}}</h2>
+          <div class="row g-4">
+            {{#each related}}
+            <div class="col-md-4">
+              <article class="card border h-100 blog-card">
+                <a href="{{url}}" class="blog-card-img" tabindex="-1" aria-hidden="true">
+                  <img src="{{image}}" class="card-img-top" alt="" loading="lazy" width="1080" height="1080">
+                </a>
+                <div class="card-body">
+                  <div class="small text-primary fw-bold text-uppercase mb-2">{{category}}</div>
+                  <h3 class="h6 mb-0"><a href="{{url}}" class="stretched-link text-reset">{{title}}</a></h3>
+                </div>
+              </article>
+            </div>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+      {{/if}}
+    </div>
+  </section>
+  <!-- =======================
+  Article END -->
+
+  <script type="application/ld+json">{{{post.jsonLd}}}</script>
+
+</main>
+<!-- **************** MAIN CONTENT END **************** -->
+
+<!-- =======================
+Footer START -->
+{{> footer-start}}
+<!-- =======================
+Footer END -->
+
+<!-- =======================
+Cookies alert START -->
+{{> cookies-start}}
+<!-- =======================
+Cookies alert END -->
+
+<!-- Custom cursor -->
+{{> custom-cursor}}
+
+<!-- Back to top -->
+{{> back-to-top}}
+
+<!-- =======================
+JS libraries, plugins and custom scripts -->
+
+<!-- Bootstrap JS -->
+{{> bootstrap-js}}
+
+<!-- Template Functions -->
+{{> template-functions}}
+
+</body>
+</html>

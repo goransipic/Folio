@@ -7,6 +7,11 @@ on:
 
   workflow_dispatch:
 
+  # Rebuild every night so blog articles go live on their date (content/blog.hr.json).
+  # 23:05 UTC is just after midnight in Zagreb (00:05 in winter, 01:05 in summer).
+  schedule:
+    - cron: "5 23 * * *"
+
 permissions:
   contents: read
   pages: write

@@ -20,6 +20,11 @@
       <li class="nav-item display-6 h5">
         <a class="nav-link text-white-stroke text-stroke-clean" href="./#about">{{landing.navProcess}}</a>
       </li>
+      {{#if @root.blogPosts}}
+      <li class="nav-item display-6 h5">
+        <a class="nav-link text-white-stroke text-stroke-clean" href="{{@root.urls.blog}}">{{@root.blogPage.nav}}</a>
+      </li>
+      {{/if}}
       <li class="nav-item display-6 h5">
         <a class="nav-link text-white-stroke text-stroke-clean" href="{{@root.urls.contact}}">{{contact}}</a>
       </li>

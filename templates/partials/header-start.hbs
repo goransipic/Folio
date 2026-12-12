@@ -19,6 +19,7 @@
           <li class="nav-item"><a class="nav-link" href="{{@root.urls.services}}">{{services}}</a></li>
           <li class="nav-item"><a class="nav-link" href="{{@root.urls.pricing}}">{{pricing}}</a></li>
           <li class="nav-item"><a class="nav-link" href="./#about">{{landing.navProcess}}</a></li>
+          {{#if @root.blogPosts}}<li class="nav-item"><a class="nav-link" href="{{@root.urls.blog}}">{{@root.blogPage.nav}}</a></li>{{/if}}
           <li class="nav-item"><a class="nav-link" href="{{@root.urls.contact}}">{{contact}}</a></li>
         </ul>
       </div>

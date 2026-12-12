@@ -5,7 +5,22 @@
     "pricing": "cijene.html",
     "contact": "kontakt.html",
     "privacy": "privatnost.html",
-    "terms": "uvjeti.html"
+    "terms": "uvjeti.html",
+    "blog": "blog.html"
+  },
+  "blogPage": {
+    "nav": "Blog",
+    "pageTitle": "Blog – savjeti o web stranicama, web trgovinama i SEO-u | Folio",
+    "pageDescription": "Vodiči i savjeti o izradi web stranica i web trgovina, SEO optimizaciji, HTML-u, CSS-u, domenama i hostingu.",
+    "canonical": "https://folio-dizajn.hr/blog.html",
+    "heading": "Blog",
+    "intro": "Vodiči i savjeti o web stranicama, web trgovinama, SEO-u i tome kako web zapravo radi – jednostavno objašnjeno.",
+    "minutes": "min čitanja",
+    "back": "Svi članci",
+    "more": "Pročitajte još",
+    "ctaTitle": "Trebate web stranicu ili web trgovinu?",
+    "ctaText": "Opišite nam što trebate i poslat ćemo vam besplatnu ponudu koja vas ni na što ne obvezuje.",
+    "ctaButton": "Zatražite ponudu"
   },
   "title": "Folio – Kreativna Agencija | Izrada Web Stranica i Web Trgovina",
   "author": "Folio",

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang={{lang}}>
+{{> header title=blogPage.pageTitle description=blogPage.pageDescription canonical=blogPage.canonical}}
+
+<body>
+
+<!-- Pre loader -->
+{{> preloader}}
+
+<!-- Search START -->
+{{> search-start}}
+<!-- Search END -->
+
+<!-- =======================
+Header START -->
+{{> header-start dark=true}}
+<!-- =======================
+Header END -->
+
+<!-- **************** MAIN CONTENT START **************** -->
+<main>
+
+  <!-- =======================
+  Blog index START -->
+  <section>
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8">
+          <h1 class="display-5">{{blogPage.heading}}</h1>
+          <p class="lead mb-0">{{blogPage.intro}}</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {{#each blogPosts}}
+        <div class="col-sm-6 col-lg-4">
+          <article class="card border h-100 blog-card">
+            <a href="{{url}}" class="blog-card-img" tabindex="-1" aria-hidden="true">
+              <img src="{{image}}" class="card-img-top" alt="" loading="lazy" width="1080" height="1080">
+            </a>
+            <div class="card-body d-flex flex-column">
+              <div class="small mb-2">
+                <span class="text-primary fw-bold text-uppercase">{{category}}</span>
+                <span class="text-muted ms-2">{{dateLabel}}</span>
+              </div>
+              <h2 class="h5 mb-2"><a href="{{url}}" class="stretched-link text-reset">{{title}}</a></h2>
+              <p class="small mb-3">{{excerpt}}</p>
+              <p class="small text-muted mt-auto mb-0"><i class="bi bi-clock me-1"></i>{{readMinutes}} {{@root.blogPage.minutes}}</p>
+            </div>
+          </article>
+        </div>
+        {{/each}}
+      </div>
+
+      <div class="mt-6">
+        <h4 class="mb-3">{{project_block_title}}</h4>
+        <a href="{{@root.urls.contact}}" class="btn btn-primary mb-0">{{project_block_button}}</a>
+      </div>
+    </div>
+  </section>
+  <!-- =======================
+  Blog index END -->
+
+</main>
+<!-- **************** MAIN CONTENT END **************** -->
+
+<!-- =======================
+Footer START -->
+{{> footer-start}}
+<!-- =======================
+Footer END -->
+
+<!-- =======================
+Cookies alert START -->
+{{> cookies-start}}
+<!-- =======================
+Cookies alert END -->
+
+<!-- Custom cursor -->
+{{> custom-cursor}}
+
+<!-- Back to top -->
+{{> back-to-top}}
+
+<!-- =======================
+JS libraries, plugins and custom scripts -->
+
+<!-- Bootstrap JS -->
+{{> bootstrap-js}}
+
+<!-- Template Functions -->
+{{> template-functions}}
+
+</body>
+</html>

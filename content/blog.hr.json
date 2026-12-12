@@ -1,0 +1,962 @@
+[
+  {
+    "slug": "kako-radi-web",
+    "date": "2026-12-12",
+    "category": "Vodič",
+    "title": "Kako radi web: što se dogodi kad upišete adresu?",
+    "excerpt": "Od tipkanja adrese do gotove stranice na ekranu prođe manje od sekunde. Evo što se sve u međuvremenu dogodi.",
+    "image": "assets/images/blog/posts/kako-radi-web.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Svaki dan otvaramo desetke web stranica i ne razmišljamo o tome kako to zapravo radi. A iza jednog klika krije se nekoliko koraka koji se odviju u djeliću sekunde. Razumijevanje tih koraka pomaže i kad planirate vlastitu web stranicu – znat ćete što su domena, server i hosting i zašto su vam potrebni."
+      },
+      {
+        "h": "1. Upisujete adresu"
+      },
+      {
+        "p": "Recimo da u preglednik (Chrome, Safari, Firefox…) upišete **folio-dizajn.hr**. To je **domena** – ime koje je lako zapamtiti. Ali računala ne komuniciraju imenima, nego brojevima."
+      },
+      {
+        "h": "2. DNS pretvara ime u broj"
+      },
+      {
+        "p": "Svako računalo spojeno na internet ima svoju **IP adresu**, nešto poput `185.199.108.153`. Preglednik zato prvo pita **DNS** (Domain Name System) – svojevrsni telefonski imenik interneta – koja IP adresa pripada upisanoj domeni."
+      },
+      {
+        "p": "DNS odgovori, i preglednik sada zna kojem računalu treba poslati zahtjev."
+      },
+      {
+        "h": "3. Preglednik šalje zahtjev serveru"
+      },
+      {
+        "p": "Na toj IP adresi nalazi se **web server** – računalo koje je stalno uključeno i spojeno na internet, a na njemu su spremljene datoteke vaše stranice. Preglednik mu šalje **HTTP zahtjev**, otprilike: „Molim te, pošalji mi početnu stranicu.”"
+      },
+      {
+        "p": "Danas se gotovo uvijek koristi **HTTPS** – ista stvar, ali kriptirano. Zato vidite lokot pokraj adrese: nitko između vas i servera ne može pročitati ni promijeniti podatke koji putuju, primjerice lozinke ili podatke s kartice."
+      },
+      {
+        "h": "4. Server odgovara"
+      },
+      {
+        "p": "Server pronađe traženu stranicu i vrati odgovor sa statusnim kodom. Najčešći su:"
+      },
+      {
+        "ul": [
+          "`200` – sve je u redu, evo stranice",
+          "`301` – stranica je preseljena na drugu adresu",
+          "`404` – stranica ne postoji",
+          "`500` – na serveru se dogodila greška"
+        ]
+      },
+      {
+        "p": "Uz status, server šalje i sadržaj: najčešće **HTML** datoteku."
+      },
+      {
+        "h": "5. Preglednik slaže stranicu"
+      },
+      {
+        "p": "Preglednik pročita HTML i vidi da stranica treba još datoteka – **CSS** za izgled, **JavaScript** za interaktivnost, slike i fontove. Za svaku pošalje novi zahtjev, a zatim sve složi u stranicu koju vidite."
+      },
+      {
+        "ul": [
+          "**HTML** određuje sadržaj i strukturu – naslove, tekst, slike, poveznice",
+          "**CSS** određuje izgled – boje, fontove, razmake, raspored",
+          "**JavaScript** dodaje ponašanje – izbornike, obrasce, animacije"
+        ]
+      },
+      {
+        "tip": "Cijeli ovaj put – DNS, zahtjev, odgovor, slaganje stranice – obično traje manje od sekunde. Što je stranica lakša i bolje složena, to je brža."
+      },
+      {
+        "h": "Ukratko"
+      },
+      {
+        "ol": [
+          "Upišete domenu.",
+          "DNS je pretvori u IP adresu servera.",
+          "Preglednik serveru pošalje HTTP(S) zahtjev.",
+          "Server vrati HTML i ostale datoteke.",
+          "Preglednik od HTML-a, CSS-a i JavaScripta složi stranicu."
+        ]
+      },
+      {
+        "p": "U sljedećim člancima detaljnije objašnjavamo svaki dio: [domenu](sto-je-domena.html), [web server i hosting](sto-je-web-server-i-hosting.html), [HTML](sto-je-html.html) i [CSS](sto-je-css.html)."
+      }
+    ]
+  },
+  {
+    "slug": "sto-je-domena",
+    "date": "2026-12-12",
+    "category": "Vodič",
+    "title": "Što je domena i kako odabrati pravu?",
+    "excerpt": "Domena je adresa vaše web stranice. Što je točno, kako se registrira i na što paziti pri odabiru.",
+    "image": "assets/images/blog/posts/sto-je-domena.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "**Domena** je adresa vaše web stranice na internetu – ono što ljudi upisuju u preglednik, npr. **folio-dizajn.hr**. Ista domena obično se koristi i za e-mail adrese, npr. ime@vasatvrtka.hr."
+      },
+      {
+        "p": "Kao što smo objasnili u članku [Kako radi web](kako-radi-web.html), domena je zapravo lako pamtljivo ime za IP adresu servera. Bez domena bismo morali pamtiti brojeve."
+      },
+      {
+        "h": "Dijelovi domene"
+      },
+      {
+        "ul": [
+          "**folio-dizajn** – ime koje sami odabirete",
+          "**.hr** – vršna domena (TLD), npr. .hr, .com, .eu, .net"
+        ]
+      },
+      {
+        "p": "Za poslovanje usmjereno na Hrvatsku najčešće se bira **.hr** domena – kupcima odmah govori da ste lokalni. Za međunarodno poslovanje česta je **.com**."
+      },
+      {
+        "h": "Kako se domena registrira"
+      },
+      {
+        "p": "Domene se ne kupuju zauvijek, nego se **zakupljuju**, najčešće na godinu dana, uz obnovu svake godine. Registrira se preko ovlaštenog **registrara** – tvrtke koja upisuje domenu na vaše ime. Za .hr domene registar je CARNET, a domene se registriraju preko ovlaštenih registrara."
+      },
+      {
+        "tip": "Pazite da je domena registrirana na vas ili vašu tvrtku, a ne na nekoga tko vam je radio stranicu. Tako ćete uvijek imati kontrolu nad svojom adresom."
+      },
+      {
+        "h": "Kako odabrati dobru domenu"
+      },
+      {
+        "ul": [
+          "**kratka i jednostavna** – lakše se pamti i upisuje",
+          "**bez dvosmislenosti** – izbjegavajte riječi koje se teško sriču",
+          "**povezana s imenom tvrtke ili djelatnosti**",
+          "**pažljivo s dijakriticima** – č, ć, š, ž, đ u domeni ljudi često ne znaju upisati, pa je sigurnije koristiti c, s, z, dj",
+          "**provjerite je li slobodna** – i je li isto ime slobodno na društvenim mrežama"
+        ]
+      },
+      {
+        "h": "Što su DNS zapisi?"
+      },
+      {
+        "p": "Uz domenu se postavljaju **DNS zapisi** – upute koje govore kamo domena vodi. Najvažniji su:"
+      },
+      {
+        "ul": [
+          "**A zapis** – povezuje domenu s IP adresom web servera",
+          "**CNAME** – povezuje jedno ime s drugim (npr. www s glavnom domenom)",
+          "**MX zapis** – govori kamo se dostavlja e-mail za tu domenu"
+        ]
+      },
+      {
+        "p": "Zvuči tehnički, ali to se podesi jednom i onda samo radi. Kad izrađujemo web stranicu, pomažemo i oko povezivanja domene sa stranicom."
+      }
+    ]
+  },
+  {
+    "slug": "sto-je-web-server-i-hosting",
+    "date": "2026-12-12",
+    "category": "Vodič",
+    "title": "Što je web server i hosting?",
+    "excerpt": "Gdje zapravo „živi” vaša web stranica i kako odabrati hosting koji vam odgovara.",
+    "image": "assets/images/blog/posts/sto-je-web-server-i-hosting.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Datoteke vaše web stranice moraju biti negdje spremljene, i to na računalu koje je uključeno 0–24 i spojeno na internet. To računalo zove se **web server**, a usluga najma prostora na njemu – **hosting**."
+      },
+      {
+        "h": "Što radi web server?"
+      },
+      {
+        "p": "Web server čeka zahtjeve preglednika i na njih odgovara. Kad netko otvori vašu stranicu, server mu pošalje HTML, CSS, slike i ostale datoteke. Isti server istovremeno može posluživati tisuće posjetitelja."
+      },
+      {
+        "p": "„Server” može značiti i samo računalo i program na njemu koji obrađuje zahtjeve (npr. Nginx ili Apache) – u praksi se oba značenja koriste."
+      },
+      {
+        "h": "Statične i dinamične stranice"
+      },
+      {
+        "ul": [
+          "**Statična stranica** – server samo šalje gotove datoteke. Brza je, sigurna i jeftina za hosting. Idealna za prezentacijske stranice.",
+          "**Dinamična stranica** – server za svaki zahtjev nešto izračuna ili dohvati iz baze podataka, npr. košaricu u web trgovini ili korisnički račun."
+        ]
+      },
+      {
+        "p": "Web trgovina je gotovo uvijek dinamična: mora pamtiti proizvode, narudžbe i kupce."
+      },
+      {
+        "h": "Vrste hostinga"
+      },
+      {
+        "ul": [
+          "**Dijeljeni hosting** – vaša stranica dijeli server s mnogo drugih. Najjeftinije, dovoljno za manje stranice.",
+          "**VPS (virtualni privatni server)** – dobivate „svoj” dio servera s zajamčenim resursima. Više kontrole, ali i više brige.",
+          "**Cloud hosting** – resursi se po potrebi povećavaju, prikladno za stranice s promjenjivim prometom.",
+          "**Hosting za statične stranice** – specijalizirane usluge koje vrlo brzo poslužuju gotove datoteke, često preko CDN-a."
+        ]
+      },
+      {
+        "h": "Što je CDN?"
+      },
+      {
+        "p": "**CDN** (Content Delivery Network) je mreža servera raspoređenih po svijetu. Kopije vaše stranice čuvaju se na više lokacija, pa posjetitelj datoteke dobiva s najbližeg servera – i stranica se brže učitava."
+      },
+      {
+        "h": "Na što paziti pri odabiru hostinga"
+      },
+      {
+        "ul": [
+          "**HTTPS certifikat** – danas je obavezan i često besplatan",
+          "**brzina i pouzdanost** – koliko je često server nedostupan",
+          "**sigurnosne kopije (backup)** – rade li se automatski",
+          "**podrška** – možete li dobiti pomoć kad nešto zapne",
+          "**lokacija servera** – za europske korisnike prednost je server u EU"
+        ]
+      },
+      {
+        "tip": "Za većinu prezentacijskih stranica nije potreban skup hosting. Dobro složena, lagana stranica bit će brza i na skromnijem paketu."
+      }
+    ]
+  },
+  {
+    "slug": "sto-je-html",
+    "date": "2026-12-12",
+    "category": "Vodič",
+    "title": "Što je HTML? Osnove za početnike",
+    "excerpt": "HTML je temelj svake web stranice. Pogledajte kako izgleda i napišite svoju prvu stranicu.",
+    "image": "assets/images/blog/posts/sto-je-html.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "**HTML** (HyperText Markup Language) je jezik kojim se opisuje sadržaj web stranice: što je naslov, što odlomak, gdje je slika, a gdje poveznica. Svaka stranica koju otvorite u pregledniku u svojoj je osnovi HTML datoteka."
+      },
+      {
+        "p": "HTML nije programski jezik – njime ne računate ništa, nego **označavate** sadržaj kako bi ga preglednik znao prikazati."
+      },
+      {
+        "h": "Oznake (tagovi)"
+      },
+      {
+        "p": "Sadržaj se označava **oznakama** u šiljastim zagradama. Većina oznaka ima početnu i završnu oznaku, a sadržaj je između njih:"
+      },
+      {
+        "code": "<h1>Ovo je glavni naslov</h1>\n<p>Ovo je odlomak teksta.</p>",
+        "lang": "html"
+      },
+      {
+        "p": "`<h1>` je glavni naslov, `<p>` odlomak (paragraph). Završna oznaka ima kosu crtu: `</p>`."
+      },
+      {
+        "h": "Atributi"
+      },
+      {
+        "p": "Oznake mogu imati **atribute** – dodatne podatke. Poveznica, primjerice, mora znati kamo vodi, a slika gdje se nalazi:"
+      },
+      {
+        "code": "<a href=\"https://folio-dizajn.hr\">Posjetite Folio</a>\n<img src=\"logo.png\" alt=\"Logo tvrtke\">",
+        "lang": "html"
+      },
+      {
+        "p": "Atribut `alt` opisuje sliku riječima. Važan je za slijepe i slabovidne korisnike, ali i za tražilice."
+      },
+      {
+        "h": "Vaša prva web stranica"
+      },
+      {
+        "p": "Otvorite bilo koji uređivač teksta, zalijepite sljedeći kod i spremite datoteku kao **stranica.html**. Zatim je otvorite dvostrukim klikom – otvorit će se u pregledniku."
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"hr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Moja prva stranica</title>\n</head>\n<body>\n  <h1>Dobro došli!</h1>\n  <p>Ovo je moja prva web stranica.</p>\n  <ul>\n    <li>Naučio sam što je HTML</li>\n    <li>Napisao sam prvu stranicu</li>\n  </ul>\n</body>\n</html>",
+        "lang": "html"
+      },
+      {
+        "h": "Što je što"
+      },
+      {
+        "ul": [
+          "`<!DOCTYPE html>` – govori pregledniku da je ovo moderni HTML",
+          "`<html lang=\"hr\">` – početak stranice, uz oznaku jezika",
+          "`<head>` – podaci o stranici koji se ne prikazuju u sadržaju: naslov kartice, kodna stranica, opis za tražilice",
+          "`<body>` – sve što se vidi na stranici",
+          "`<ul>` i `<li>` – popis s natuknicama"
+        ]
+      },
+      {
+        "h": "Najčešće oznake"
+      },
+      {
+        "ul": [
+          "`<h1>` do `<h6>` – naslovi, od najvažnijeg prema manje važnima",
+          "`<p>` – odlomak",
+          "`<a>` – poveznica",
+          "`<img>` – slika",
+          "`<ul>`, `<ol>`, `<li>` – popisi",
+          "`<header>`, `<nav>`, `<main>`, `<footer>` – dijelovi stranice: zaglavlje, izbornik, glavni sadržaj, podnožje"
+        ]
+      },
+      {
+        "tip": "Dobro složen HTML pomaže i SEO-u: tražilice iz naslova i strukture razumiju o čemu je stranica. Zato svaka stranica treba imati jedan jasan `<h1>` naslov."
+      },
+      {
+        "p": "Vaša prva stranica radi, ali izgleda prilično jednostavno. Za izgled je zadužen CSS – o njemu u članku [Što je CSS](sto-je-css.html)."
+      }
+    ]
+  },
+  {
+    "slug": "sto-je-css",
+    "date": "2026-12-12",
+    "category": "Vodič",
+    "title": "Što je CSS? Kako web stranica dobiva izgled",
+    "excerpt": "HTML određuje sadržaj, a CSS izgled: boje, fontove, razmake i prilagodbu mobitelu.",
+    "image": "assets/images/blog/posts/sto-je-css.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Ako je [HTML](sto-je-html.html) kostur stranice, **CSS** (Cascading Style Sheets) je njezina odjeća. CSS-om određujete boje, fontove, veličine, razmake i raspored elemenata – sve ono što stranicu čini lijepom i preglednom."
+      },
+      {
+        "h": "Kako izgleda CSS pravilo"
+      },
+      {
+        "p": "CSS se sastoji od **pravila**. Svako pravilo ima **selektor** (na što se odnosi) i **deklaracije** (kako to treba izgledati):"
+      },
+      {
+        "code": "h1 {\n  color: #ea110c;\n  font-size: 40px;\n}",
+        "lang": "css"
+      },
+      {
+        "p": "Ovo pravilo kaže: svi `h1` naslovi neka budu crveni i veličine 40 piksela. `color` i `font-size` su **svojstva**, a `#ea110c` i `40px` njihove **vrijednosti**."
+      },
+      {
+        "h": "Kako povezati CSS s HTML-om"
+      },
+      {
+        "p": "Najčešće se CSS piše u zasebnu datoteku, npr. **stil.css**, i poveže u `<head>` dijelu HTML-a:"
+      },
+      {
+        "code": "<link rel=\"stylesheet\" href=\"stil.css\">",
+        "lang": "html"
+      },
+      {
+        "p": "Prednost je što jedna CSS datoteka može oblikovati sve stranice weba – promijenite boju na jednom mjestu i promijenila se posvuda."
+      },
+      {
+        "h": "Klase: oblikujte samo ono što želite"
+      },
+      {
+        "p": "Često ne želite oblikovati sve odlomke, nego samo neke. Za to služe **klase**. U HTML-u elementu dodate klasu, a u CSS-u je označite točkom:"
+      },
+      {
+        "code": "<p class=\"istaknuto\">Besplatna ponuda!</p>",
+        "lang": "html"
+      },
+      {
+        "code": ".istaknuto {\n  background: #141414;\n  color: white;\n  padding: 12px 20px;\n  border-radius: 8px;\n}",
+        "lang": "css"
+      },
+      {
+        "h": "Raspored elementa: flexbox"
+      },
+      {
+        "p": "CSS određuje i kako su elementi raspoređeni. Moderni i jednostavan način je **flexbox** – npr. tri kartice jednu pokraj druge, s razmakom između njih:"
+      },
+      {
+        "code": ".kartice {\n  display: flex;\n  gap: 24px;\n}",
+        "lang": "css"
+      },
+      {
+        "h": "Responzivni dizajn: prilagodba mobitelu"
+      },
+      {
+        "p": "Stranica mora dobro izgledati i na velikom ekranu i na mobitelu. Za to služe **media upiti** – pravila koja vrijede samo za određene širine ekrana:"
+      },
+      {
+        "code": "/* Na ekranima užim od 600 px kartice idu jedna ispod druge */\n@media (max-width: 600px) {\n  .kartice {\n    flex-direction: column;\n  }\n}",
+        "lang": "css"
+      },
+      {
+        "p": "Tako ista stranica na računalu prikazuje kartice u redu, a na mobitelu jednu ispod druge. To je **responzivni dizajn**."
+      },
+      {
+        "h": "Zašto „kaskadni”?"
+      },
+      {
+        "p": "Na isti element može se odnositi više pravila. CSS ima jasna pravila tko „pobjeđuje”: konkretniji selektor ima prednost pred općenitim, a kasnije napisano pravilo pred ranijim. Ta se pravila slijevaju jedno preko drugog – odatle ime *Cascading*."
+      },
+      {
+        "tip": "Dobar CSS je dosljedan: iste boje, fontovi i razmaci kroz cijeli web. Upravo to stranicu čini profesionalnom i prepoznatljivom."
+      }
+    ]
+  },
+  {
+    "slug": "vodic-kako-isplanirati-web-stranicu",
+    "date": "2026-12-12",
+    "category": "Web stranice",
+    "title": "Kako isplanirati web stranicu: vodič u 6 koraka",
+    "excerpt": "Prije izrade web stranice dobro je odgovoriti na nekoliko pitanja. Ovaj vodič pomoći će vam da krenete u pravom smjeru.",
+    "image": "assets/images/blog/posts/vodic-kako-isplanirati-web-stranicu.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Dobra web stranica ne počinje dizajnom, nego planom. Ako unaprijed znate što želite postići i za koga, izrada je brža, a rezultat bolji. Evo šest koraka koje preporučujemo proći prije nego što krenete."
+      },
+      {
+        "h": "1. Odredite cilj"
+      },
+      {
+        "p": "Što želite da posjetitelj napravi? Nazove vas, pošalje upit, rezervira termin, kupi proizvod? Stranica s jasnim ciljem vodi posjetitelja prema tom koraku – svaki dio stranice trebao bi tome pomagati."
+      },
+      {
+        "h": "2. Upoznajte svoje posjetitelje"
+      },
+      {
+        "p": "Tko su vaši kupci i što ih zanima? Mlađi korisnici gotovo sve rade na mobitelu, poslovni korisnici često traže konkretne podatke i cijene. Pišite i oblikujte stranicu za njih, a ne za sebe."
+      },
+      {
+        "h": "3. Složite strukturu"
+      },
+      {
+        "p": "Popišite stranice koje trebate. Za većinu malih poslovanja dovoljno je:"
+      },
+      {
+        "ul": [
+          "**Početna** – tko ste i što nudite, u nekoliko sekundi",
+          "**Usluge ili proizvodi** – što točno radite",
+          "**O nama** – zašto baš vi",
+          "**Kontakt** – telefon, e-mail, adresa, obrazac za upit"
+        ]
+      },
+      {
+        "p": "Manje je često više: jasna stranica s pet dobrih podstranica bolja je od dvadeset polupraznih."
+      },
+      {
+        "h": "4. Pripremite sadržaj"
+      },
+      {
+        "p": "Tekst i fotografije najčešće su ono što najviše usporava izradu. Pripremite:"
+      },
+      {
+        "ul": [
+          "kratak opis poslovanja i usluga",
+          "kvalitetne fotografije – svoje, ne samo fotografije s interneta",
+          "logo i boje brenda, ako ih imate",
+          "kontakt podatke i radno vrijeme"
+        ]
+      },
+      {
+        "h": "5. Mislite na mobitel i tražilice"
+      },
+      {
+        "p": "Stranica mora dobro raditi na mobitelu i biti brza. Svaka podstranica treba jasan naslov i opis – tako je tražilice lakše pronalaze. O tome više u člancima [Kako vaša stranica izgleda na mobitelu](kako-vasa-stranica-izgleda-na-mobitelu.html) i [Što je SEO](sto-je-seo-optimizacija.html)."
+      },
+      {
+        "h": "6. Domena i hosting"
+      },
+      {
+        "p": "Trebat će vam [domena](sto-je-domena.html) – adresa stranice – i [hosting](sto-je-web-server-i-hosting.html) – mjesto gdje stranica „živi”. Ako ih već imate, dobro je znati tko ih vodi i na čije su ime."
+      },
+      {
+        "h": "Zašto se isplati planirati"
+      },
+      {
+        "p": "Kad su cilj, struktura i sadržaj poznati, izrada ide glatko, a cijena je predvidljiva. Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada. Izrada web stranice počinje od 100 €, a ponuda je besplatna."
+      }
+    ]
+  },
+  {
+    "slug": "vodic-kako-pokrenuti-web-trgovinu",
+    "date": "2026-12-12",
+    "category": "Web trgovine",
+    "title": "Kako pokrenuti web trgovinu: vodič za početnike",
+    "excerpt": "Proizvodi, plaćanje, dostava i pravila prodaje – što sve treba za uspješnu web trgovinu.",
+    "image": "assets/images/blog/posts/vodic-kako-pokrenuti-web-trgovinu.png",
+    "cta": "izrada-web-trgovina.html",
+    "body": [
+      {
+        "p": "Web trgovina vam omogućuje prodaju 0–24, kupcima iz cijele Hrvatske i šire. Ali uspješna web trgovina nije samo lijepa stranica – iza nje su proizvodi, plaćanje, dostava i jasna pravila. Evo što trebate pripremiti."
+      },
+      {
+        "h": "1. Proizvodi"
+      },
+      {
+        "p": "Srce trgovine je katalog. Za svaki proizvod pripremite:"
+      },
+      {
+        "ul": [
+          "kvalitetne fotografije, po mogućnosti s više strana",
+          "jasan naziv i opis – što je, od čega je, kome je namijenjeno",
+          "cijenu i, po potrebi, varijante (veličina, boja)",
+          "podatke o zalihama"
+        ]
+      },
+      {
+        "p": "Dobar opis prodaje i pomaže tražilicama da pronađu vaše proizvode. Izbjegavajte kopiranje opisa proizvođača – jedinstven tekst bolje se rangira."
+      },
+      {
+        "h": "2. Načini plaćanja"
+      },
+      {
+        "p": "Što više uobičajenih načina plaćanja ponudite, to manje kupaca odustane na blagajni. Najčešći su:"
+      },
+      {
+        "ul": [
+          "kartično plaćanje putem pružatelja usluge online plaćanja",
+          "plaćanje pouzećem",
+          "uplata na račun (virman)"
+        ]
+      },
+      {
+        "p": "Za kartično plaćanje potreban je ugovor s pružateljem usluge plaćanja. Web trgovinu zatim povezujemo s njegovim sustavom."
+      },
+      {
+        "h": "3. Dostava"
+      },
+      {
+        "p": "Odlučite kako šaljete robu, koliko to košta i koliko traje. Kupci vole jasne informacije: cijenu dostave i rok isporuke trebaju vidjeti prije nego što naruče, a ne tek na kraju."
+      },
+      {
+        "h": "4. Pravila i uvjeti"
+      },
+      {
+        "p": "Web trgovina mora imati jasno napisane uvjete kupnje, politiku privatnosti i informacije o povratu robe. Potrošači u EU pri kupnji na daljinu u pravilu imaju pravo odustati od kupnje u roku od 14 dana."
+      },
+      {
+        "tip": "Zakonske i porezne obveze ovise o vašem obliku poslovanja i onome što prodajete. Prije pokretanja provjerite ih sa svojim knjigovođom ili pravnim savjetnikom."
+      },
+      {
+        "h": "5. Povjerenje kupaca"
+      },
+      {
+        "ul": [
+          "**HTTPS** – lokot u pregledniku, obavezan kad se unose osobni podaci",
+          "**vidljivi kontakt podaci** – kupci žele znati tko stoji iza trgovine",
+          "**jasne cijene bez skrivenih troškova**",
+          "**brza i mobilno prilagođena stranica** – velik dio kupnji odvija se na mobitelu"
+        ]
+      },
+      {
+        "h": "6. Kako će vas kupci pronaći"
+      },
+      {
+        "p": "Trgovina bez posjetitelja ne prodaje. Planirajte kako ćete dovesti kupce: SEO optimizacija za tražilice, društvene mreže, oglasi ili postojeći kupci. O SEO-u više u članku [Što je SEO](sto-je-seo-optimizacija.html)."
+      },
+      {
+        "h": "Krenimo"
+      },
+      {
+        "p": "Izrađujemo skalabilne web trgovine s katalogom proizvoda, košaricom i integracijom plaćanja. Izrada web trgovine počinje od 500 €, a konačna cijena ovisi o broju proizvoda, načinima plaćanja i funkcionalnostima koje trebate. Ponuda je besplatna i ne obvezuje vas."
+      }
+    ]
+  },
+  {
+    "slug": "kupci-vas-traze-na-internetu",
+    "date": "2026-12-14",
+    "category": "Web stranice",
+    "title": "Kupci vas traže na internetu",
+    "excerpt": "Kad netko čuje za vaš posao, prvo što napravi je – potraži vas na internetu. Hoće li vas pronaći ili konkurenciju?",
+    "image": "assets/images/blog/posts/kupci-vas-traze-na-internetu.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Kad netko čuje za vaš posao – od prijatelja, s oglasa ili s ulice – prvo što napravi je da vas potraži na internetu. Želi vidjeti čime se bavite, kako izgledaju vaši proizvodi ili usluge i kako vas može kontaktirati."
+      },
+      {
+        "p": "Ako vas ne pronađe, ili pronađe zastarjelu stranicu koja se ne otvara dobro na mobitelu, vrlo lako će otići konkurenciji koja se pojavila prva."
+      },
+      {
+        "h": "Što dobivate vlastitom web stranicom"
+      },
+      {
+        "ul": [
+          "mjesto na kojem je sve o vašem poslovanju na jednom mjestu",
+          "kontakt podatke koje kupci brzo pronađu",
+          "prikaz koji dobro izgleda na mobitelu, tabletu i računalu",
+          "bolje šanse da vas pronađu i na tražilicama"
+        ]
+      },
+      {
+        "p": "Izrađujemo moderne web stranice po vašoj mjeri, prilagođene svim uređajima – već od 100 €. Ponuda je besplatna i ne obvezuje vas."
+      }
+    ]
+  },
+  {
+    "slug": "moderna-web-stranica-po-mjeri",
+    "date": "2026-12-15",
+    "category": "Web stranice",
+    "title": "Moderna web stranica po vašoj mjeri",
+    "excerpt": "Moderna, responzivna web stranica prilagođena vašem poslovanju – od 100 €.",
+    "image": "assets/images/blog/posts/moderna-web-stranica-po-mjeri.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Svako poslovanje je drukčije, pa ni web stranica ne bi trebala izgledati kao tisuću drugih. Vašu ideju pretvaramo u modernu web stranicu prilagođenu vašem poslovanju, koja dobro izgleda na svakom uređaju."
+      },
+      {
+        "h": "Što uključuje izrada web stranice"
+      },
+      {
+        "ul": [
+          "dizajn po vašoj mjeri",
+          "prikaz prilagođen svim uređajima",
+          "jasnu strukturu i sadržaj"
+        ]
+      },
+      {
+        "p": "Izrada web stranice počinje od 100 €. Konačna cijena ovisi o broju stranica, sadržaju i funkcionalnostima koje trebate, a dogovaramo je pisanom ponudom prije početka rada."
+      }
+    ]
+  },
+  {
+    "slug": "sto-je-seo-optimizacija",
+    "date": "2026-12-16",
+    "category": "SEO",
+    "title": "Što je zapravo SEO?",
+    "excerpt": "SEO optimizacija znači urediti stranicu tako da je Google lako pronađe i razumije.",
+    "image": "assets/images/blog/posts/sto-je-seo-optimizacija.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "SEO (optimizacija za tražilice) znači urediti web stranicu tako da je Google i druge tražilice lako pronađu i razumiju. Što je stranica bolje uređena, veće su šanse da se pojavi kad netko traži ono što nudite."
+      },
+      {
+        "h": "Tri osnove dobrog SEO-a"
+      },
+      {
+        "ul": [
+          "jasni naslovi i opisi stranica",
+          "kvalitetan sadržaj s pravim ključnim riječima",
+          "brza i tehnički ispravna stranica"
+        ]
+      },
+      {
+        "p": "SEO nije jednokratni trik, nego dobro posložena stranica: jasna struktura, koristan sadržaj i tehnička ispravnost."
+      },
+      {
+        "p": "SEO optimizacija uključuje analizu stranice i ključnih riječi, optimizaciju sadržaja i strukture te tehničku optimizaciju – od 100 €. Javite se za besplatnu ponudu."
+      }
+    ]
+  },
+  {
+    "slug": "prodajte-online-web-trgovina",
+    "date": "2026-12-17",
+    "category": "Web trgovine",
+    "title": "Prodajte online, jednostavno",
+    "excerpt": "Skalabilna web trgovina s katalogom proizvoda, košaricom i online plaćanjem – od 500 €.",
+    "image": "assets/images/blog/posts/prodajte-online-web-trgovina.png",
+    "cta": "izrada-web-trgovina.html",
+    "body": [
+      {
+        "p": "Web trgovina vam omogućuje da svoje proizvode ili usluge prodajete online, kupcima gdje god se nalazili."
+      },
+      {
+        "h": "Što dobivate"
+      },
+      {
+        "ul": [
+          "katalog proizvoda i košaricu",
+          "integraciju sustava plaćanja",
+          "responzivan dizajn koji radi na svim uređajima"
+        ]
+      },
+      {
+        "p": "Izrađujemo skalabilne web trgovine koje mogu rasti zajedno s vašim poslovanjem. Izrada web trgovine počinje od 500 €, a konačna cijena ovisi o broju proizvoda, načinima plaćanja i funkcionalnostima koje trebate."
+      }
+    ]
+  },
+  {
+    "slug": "web-trgovina-otvorena-0-24",
+    "date": "2026-12-18",
+    "category": "Web trgovine",
+    "title": "Otvoreno 0–24, 7 dana u tjednu",
+    "excerpt": "Vaša trgovina može biti otvorena 24 sata dnevno – kupci naručuju i kad vi spavate.",
+    "image": "assets/images/blog/posts/web-trgovina-otvorena-0-24.png",
+    "cta": "izrada-web-trgovina.html",
+    "body": [
+      {
+        "p": "Fizička trgovina ima radno vrijeme. Web trgovina nema – otvorena je 24 sata dnevno, 7 dana u tjednu, i blagdanima."
+      },
+      {
+        "p": "S katalogom proizvoda, košaricom i online plaćanjem kupci mogu pregledati ponudu i naručiti kad njima odgovara – i kad vi spavate."
+      },
+      {
+        "p": "Izrada web trgovine počinje od 500 €. Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada."
+      }
+    ]
+  },
+  {
+    "slug": "seo-i-graficki-dizajn",
+    "date": "2026-12-19",
+    "category": "SEO i dizajn",
+    "title": "Budite vidljivi i prepoznatljivi",
+    "excerpt": "SEO optimizacija da vas pronađu, grafički dizajn da vas zapamte.",
+    "image": "assets/images/blog/posts/seo-i-graficki-dizajn.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Dobra web stranica treba dvije stvari: da je ljudi pronađu i da je zapamte. Za prvo je zadužen SEO, za drugo grafički dizajn."
+      },
+      {
+        "h": "SEO optimizacija – od 100 €"
+      },
+      {
+        "p": "Analiza ključnih riječi, optimizacija sadržaja i tehnička optimizacija za bolju vidljivost na tražilicama."
+      },
+      {
+        "h": "Grafički dizajn – od 100 €"
+      },
+      {
+        "p": "Identitet brenda, vizualni dizajn, ilustracija i ikonografija – vizualni identitet koji vaš brend čini prepoznatljivim."
+      },
+      {
+        "p": "Konačna cijena ovisi o opsegu projekta, a ponuda je besplatna."
+      }
+    ]
+  },
+  {
+    "slug": "kako-vasa-stranica-izgleda-na-mobitelu",
+    "date": "2026-12-20",
+    "category": "Responzivni dizajn",
+    "title": "Kako vaša stranica izgleda na mobitelu?",
+    "excerpt": "Otvorite svoju web stranicu na mobitelu i provjerite tri stvari.",
+    "image": "assets/images/blog/posts/kako-vasa-stranica-izgleda-na-mobitelu.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Velik dio posjetitelja danas dolazi s mobitela. Zato je dobro povremeno otvoriti vlastitu stranicu na mobitelu i pogledati je očima kupca."
+      },
+      {
+        "h": "Brza provjera"
+      },
+      {
+        "ul": [
+          "Je li tekst čitljiv bez zumiranja?",
+          "Mogu li se gumbi i poveznice lako pritisnuti prstom?",
+          "Učitava li se stranica brzo?"
+        ]
+      },
+      {
+        "p": "Ako je odgovor na bilo koje pitanje „ne”, posjetitelji vjerojatno odustaju prije nego što vide vašu ponudu."
+      },
+      {
+        "p": "Sve naše stranice izgledaju i rade dobro na mobitelu, tabletu i računalu."
+      }
+    ]
+  },
+  {
+    "slug": "graficki-dizajn-prepoznatljiv-brend",
+    "date": "2026-12-21",
+    "category": "Grafički dizajn",
+    "title": "Prepoznaju li vas na prvi pogled?",
+    "excerpt": "Dosljedan logo, boje i stil grade povjerenje i čine brend prepoznatljivim.",
+    "image": "assets/images/blog/posts/graficki-dizajn-prepoznatljiv-brend.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Kupci vas pamte po onome što vide: logu, bojama, fontovima i stilu fotografija. Kad je to dosljedno na webu, društvenim mrežama i posjetnicama, brend djeluje profesionalno i ulijeva povjerenje."
+      },
+      {
+        "p": "Kad svaki materijal izgleda drukčije, ljudi teže povežu sve te dodirne točke s istim poslovanjem."
+      },
+      {
+        "h": "Grafički dizajn – od 100 €"
+      },
+      {
+        "ul": [
+          "identitet brenda",
+          "vizualni dizajn",
+          "ilustracije i ikone"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kako-izgleda-izrada-web-stranice",
+    "date": "2026-12-22",
+    "category": "Kako radimo",
+    "title": "Analiza, dizajn, pokretanje",
+    "excerpt": "Kako izgleda izrada web stranice s nama – u tri koraka.",
+    "image": "assets/images/blog/posts/kako-izgleda-izrada-web-stranice.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Izrada web stranice s nama ide u tri jasna koraka:"
+      },
+      {
+        "ol": [
+          "Analiza – upoznajemo vaše poslovanje i ciljeve. Temelj uspješne stranice su podaci i uvidi o vašim korisnicima.",
+          "Dizajn i izrada – kreativno oblikovanje i tehnička izrada stranice.",
+          "Testiranje i pokretanje – provjera kvalitete da sve radi od prvog dana."
+        ]
+      },
+      {
+        "p": "Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada. Opišite nam što trebate i poslat ćemo vam besplatnu ponudu."
+      }
+    ]
+  },
+  {
+    "slug": "koliko-kosta-web-stranica",
+    "date": "2026-12-23",
+    "category": "Cijene",
+    "title": "Koliko košta web stranica?",
+    "excerpt": "Web stranice od 100 €, web trgovine od 500 €. O čemu ovisi konačna cijena?",
+    "image": "assets/images/blog/posts/koliko-kosta-web-stranica.png",
+    "cta": "cijene.html",
+    "body": [
+      {
+        "p": "Izrada web stranice počinje od 100 €, a web trgovine od 500 €. SEO optimizacija i grafički dizajn počinju od 100 €."
+      },
+      {
+        "h": "O čemu ovisi konačna cijena"
+      },
+      {
+        "ul": [
+          "broju stranica i količini sadržaja",
+          "funkcionalnostima koje trebate",
+          "kod web trgovina i broju proizvoda te načinima plaćanja"
+        ]
+      },
+      {
+        "p": "Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada – ponuda je besplatna i ne obvezuje vas."
+      }
+    ]
+  },
+  {
+    "slug": "seo-savjet-naslov-i-opis-stranice",
+    "date": "2026-12-26",
+    "category": "SEO savjet",
+    "title": "Svaka stranica – svoj naslov i opis",
+    "excerpt": "Naslov i opis stranice Google prikazuje u rezultatima – i o njima ovisi hoće li netko kliknuti baš na vas.",
+    "image": "assets/images/blog/posts/seo-savjet-naslov-i-opis-stranice.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Jedan od najjednostavnijih SEO savjeta: svaka stranica vašeg weba trebala bi imati svoj jedinstveni naslov i kratak opis."
+      },
+      {
+        "p": "Upravo njih Google najčešće prikazuje u rezultatima pretraživanja. Jasan naslov i opis koji točno kažu što se na stranici nalazi mogu presuditi hoće li netko kliknuti baš na vas."
+      },
+      {
+        "h": "Na što paziti"
+      },
+      {
+        "ul": [
+          "naslov neka kaže o čemu je stranica, a ne samo ime tvrtke",
+          "opis neka bude kratak i konkretan",
+          "dvije stranice ne bi trebale imati isti naslov i opis"
+        ]
+      },
+      {
+        "p": "Trebate pomoć? SEO optimizacija – od 100 €."
+      }
+    ]
+  },
+  {
+    "slug": "priprema-za-web-trgovinu",
+    "date": "2026-12-27",
+    "category": "Web trgovine",
+    "title": "Planirate web trgovinu u 2027.?",
+    "excerpt": "Evo što je dobro pripremiti prije izrade web trgovine.",
+    "image": "assets/images/blog/posts/priprema-za-web-trgovinu.png",
+    "cta": "izrada-web-trgovina.html",
+    "body": [
+      {
+        "p": "Ako planirate web trgovinu u novoj godini, izrada će ići brže ako unaprijed pripremite sadržaj."
+      },
+      {
+        "h": "Što pripremiti"
+      },
+      {
+        "ul": [
+          "fotografije proizvoda",
+          "opise i cijene",
+          "načine dostave",
+          "načine plaćanja"
+        ]
+      },
+      {
+        "p": "Ostalo prepustite nama – katalog, košaricu i integraciju plaćanja. Izrada web trgovine počinje od 500 €."
+      }
+    ]
+  },
+  {
+    "slug": "brzina-web-stranice",
+    "date": "2026-12-28",
+    "category": "Brzina stranice",
+    "title": "Spora stranica = izgubljeni posjetitelji",
+    "excerpt": "Ako se stranica predugo učitava, ljudi odustanu prije nego što vide vašu ponudu.",
+    "image": "assets/images/blog/posts/brzina-web-stranice.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Posjetitelji su nestrpljivi. Ako se stranica predugo učitava, mnogi odustanu i odu prije nego što uopće vide vašu ponudu."
+      },
+      {
+        "p": "Brzina je važna i tražilicama, kojima je cilj korisnicima ponuditi stranice koje se brzo otvaraju."
+      },
+      {
+        "h": "Što najviše pomaže"
+      },
+      {
+        "ul": [
+          "optimizirane slike prave veličine",
+          "čist kod bez nepotrebnih dodataka",
+          "stranica prilagođena mobitelu"
+        ]
+      },
+      {
+        "p": "Izrađujemo stranice koje je lako pronaći, ugodno koristiti i jednostavno održavati."
+      }
+    ]
+  },
+  {
+    "slug": "sto-mora-imati-dobra-web-stranica",
+    "date": "2026-12-29",
+    "category": "Checklist",
+    "title": "Što svaka dobra web stranica mora imati?",
+    "excerpt": "Kratki popis za provjeru vaše web stranice.",
+    "image": "assets/images/blog/posts/sto-mora-imati-dobra-web-stranica.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Dobra web stranica ne mora biti komplicirana, ali mora odraditi nekoliko osnovnih stvari. Provjerite ima li ih vaša:"
+      },
+      {
+        "ul": [
+          "jasno napisano čime se bavite",
+          "kontakt podatke koje je lako pronaći",
+          "prikaz prilagođen mobitelu",
+          "brzo učitavanje",
+          "jasan poziv na akciju – nazovite, pišite, naručite"
+        ]
+      },
+      {
+        "p": "Nedostaje li nešto vašoj stranici? Javite nam se za besplatnu ponudu."
+      }
+    ]
+  },
+  {
+    "slug": "nova-godina-novi-web",
+    "date": "2026-12-30",
+    "category": "Nova godina, novi web",
+    "title": "Bolja online prisutnost u 2027.",
+    "excerpt": "Ako je jedna od vaših odluka za 2027. bolja online prisutnost – tu smo.",
+    "image": "assets/images/blog/posts/nova-godina-novi-web.png",
+    "cta": "kontakt.html",
+    "body": [
+      {
+        "p": "Nova godina dobra je prilika da osvježite svoju online prisutnost. Ako je to jedna od vaših odluka za 2027., tu smo:"
+      },
+      {
+        "ul": [
+          "web stranice – od 100 €",
+          "web trgovine – od 500 €",
+          "SEO optimizacija – od 100 €",
+          "grafički dizajn – od 100 €"
+        ]
+      },
+      {
+        "p": "Javite nam se na 099 5357 640 ili general@folio-dizajn.hr i dobit ćete besplatnu ponudu koja vas ni na što ne obvezuje."
+      }
+    ]
+  }
+]
