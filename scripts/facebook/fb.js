@@ -1,18 +1,23 @@
 #!/usr/bin/env node
 // Publish posts to the Folio Dizajn Facebook Page through the Graph API.
 //
-// Tokens are read from files outside the repo, never from the command line or the repo:
-//   ~/.config/folio/fb_page_token   Folio Dizajn Page token
-//   ~/.config/folio/fb_user_token              short-lived user token, input for `extend`
-//   ~/.config/folio/fb_app_secret              App Secret of the "Folio poster" app
+// One user token serves every Page: `extend` turns it into a non-expiring token
+// for each Page you manage and stores them all in one file. Tokens are read from
+// files outside the repo, never from the command line or the repo:
+//   ~/.config/folio/fb_user_token        short-lived user token, input for `extend`
+//   ~/.config/folio/fb_page_tokens.json  Page tokens written by `extend`
+//   ~/.config/folio/fb_app_secret        App Secret of the "Folio poster" app
 //
 // Usage:
-//   node scripts/facebook/fb.js check
-//   node scripts/facebook/fb.js post [posts.json]            # dry run
-//   node scripts/facebook/fb.js post [posts.json] --publish
-//   node scripts/facebook/fb.js extend    # turn fb_user_token into a non-expiring Page token
+//   node scripts/facebook/fb.js extend    # fb_user_token -> tokens for all your Pages
+//   node scripts/facebook/fb.js pages     # list the Pages you can post to
+//   node scripts/facebook/fb.js check     [--page P]
+//   node scripts/facebook/fb.js scheduled [--page P]   # list scheduled posts
+//   node scripts/facebook/fb.js post [posts.json] [--page P]            # dry run
+//   node scripts/facebook/fb.js post [posts.json] [--page P] --publish
 //
-// Without a posts file argument, scripts/facebook/posts.json is used.
+// --page takes a key from PAGES below, a Page ID, or part of a Page name
+// (default: folio). Without a posts file argument, the Page's own posts.json is used.
 //
 // posts.json is an array of:
 //   { "message": "...", "link": "https://...", "image": "assets/images/x.png",
@@ -31,10 +36,10 @@ const PAGES = {
   folio: {
     id: '1227036610495275',
     name: 'Folio Dizajn',
-    tokenFile: path.join(CONFIG_DIR, 'fb_page_token'),
     posts: path.join(__dirname, 'posts.json'),
   },
 };
+const TOKENS_FILE = path.join(CONFIG_DIR, 'fb_page_tokens.json');
 const USER_TOKEN_FILE = path.join(CONFIG_DIR, 'fb_user_token');
 const GRAPH = `https://graph.facebook.com/${process.env.FB_GRAPH_VERSION || 'v27.0'}`;
 const ROOT = path.resolve(__dirname, '../..');
@@ -67,10 +72,36 @@ async function graph(method, endpoint, token, body) {
   return json;
 }
 
+function savedTokens() {
+  if (!fs.existsSync(TOKENS_FILE)) return {};
+  return JSON.parse(fs.readFileSync(TOKENS_FILE, 'utf8'));
+}
+
+function savedToken(page) {
+  const t = savedTokens()[page.id];
+  if (!t) throw new Error(`No token for ${page.name} (${page.id}) in ${TOKENS_FILE}. Run \`extend\` with a fresh user token.`);
+  return t.token;
+}
+
+// Finds a Page by PAGES key, Page ID or part of its name (from the saved tokens).
+function resolvePage(key) {
+  if (PAGES[key]) return PAGES[key];
+  const all = savedTokens();
+  const lc = key.toLowerCase();
+  const hits = Object.entries(all).filter(([id, p]) => id === key || p.name.toLowerCase().includes(lc));
+  if (hits.length !== 1) {
+    throw new Error(`--page "${key}" matches ${hits.length} Pages. Known: ` +
+      [...Object.keys(PAGES), ...Object.values(all).map((p) => `"${p.name}"`)].join(', '));
+  }
+  const [id, p] = hits[0];
+  const known = Object.values(PAGES).find((x) => x.id === id);
+  return known || { id, name: p.name, posts: null };
+}
+
 // Returns a Page token for `page`. The token passed in may be that Page's
 // token itself, or a user token of a Page admin, which is exchanged in memory.
 // No token is ever printed.
-async function pageToken(page, token = readSecretFile(page.tokenFile, `${page.name} token`)) {
+async function pageToken(page, token = savedToken(page)) {
   const me = await graph('GET', '/me?fields=id,name', token);
   if (me.id === page.id) return { token, name: me.name, via: 'Page token' };
   const accounts = await graph('GET', '/me/accounts?fields=id,name,access_token&limit=100', token);
@@ -102,27 +133,53 @@ async function extend() {
   if (res.error) throw new Error(`Token exchange failed: ${res.error.message}`);
   const longUser = res.access_token;
 
-  let saved = 0;
+  // Every Page the user manages directly, plus the configured Pages, which may
+  // only be reachable through a business portfolio.
+  const accounts = await graph('GET', '/me/accounts?fields=id,name,access_token&limit=100', longUser);
+  const tokens = {};
+  for (const p of accounts.data || []) if (p.access_token) tokens[p.id] = { name: p.name, token: p.access_token };
   for (const page of Object.values(PAGES)) {
-    let pageTok, name;
+    if (tokens[page.id]) continue;
     try {
-      ({ token: pageTok, name } = await pageToken(page, longUser));
+      const { token, name } = await pageToken(page, longUser);
+      tokens[page.id] = { name, token };
     } catch (e) {
       console.log(`Skipped ${page.name}: ${e.message}`);
-      continue;
     }
+  }
+  if (!Object.keys(tokens).length) throw new Error('No Page tokens were found for this user token.');
+
+  fs.writeFileSync(TOKENS_FILE, JSON.stringify(tokens, null, 2) + '\n', { mode: 0o600 });
+  fs.chmodSync(TOKENS_FILE, 0o600);
+  console.log(`Saved tokens for ${Object.keys(tokens).length} Page(s) to ${TOKENS_FILE}:`);
+  for (const [id, p] of Object.entries(tokens)) {
     const dbg = new URL(GRAPH + '/debug_token');
-    dbg.searchParams.set('input_token', pageTok);
+    dbg.searchParams.set('input_token', p.token);
     dbg.searchParams.set('access_token', `${APP_ID}|${secret}`);
     const info = (await (await fetch(dbg)).json()).data || {};
-
-    fs.writeFileSync(page.tokenFile, pageTok + '\n', { mode: 0o600 });
-    fs.chmodSync(page.tokenFile, 0o600);
     const exp = info.expires_at ? new Date(info.expires_at * 1000).toISOString() : 'never';
-    console.log(`Saved a ${info.type || 'PAGE'} token for "${name}" to ${page.tokenFile}. Expires: ${exp}.`);
-    saved++;
+    console.log(`  ${p.name} (${id}): ${info.is_valid ? 'valid' : 'NOT valid'}, expires ${exp}`);
   }
-  if (!saved) throw new Error('No Page tokens were saved.');
+}
+
+function pages() {
+  const all = savedTokens();
+  if (!Object.keys(all).length) return console.log(`No saved Page tokens. Run \`extend\` first.`);
+  for (const [id, p] of Object.entries(all)) {
+    const key = Object.keys(PAGES).find((k) => PAGES[k].id === id);
+    console.log(`${p.name} (${id})${key ? '  --page ' + key : ''}`);
+  }
+}
+
+async function scheduled(page) {
+  const { token } = await pageToken(page);
+  const r = await graph('GET', `/${page.id}/scheduled_posts?fields=id,message,scheduled_publish_time&limit=50`, token);
+  const list = r.data || [];
+  console.log(`${page.name}: ${list.length} scheduled post(s)`);
+  for (const p of list) {
+    const when = new Date(Number(p.scheduled_publish_time) * 1000).toISOString();
+    console.log(`  ${when}  ${p.id}  ${(p.message || '').split('\n')[0]}`);
+  }
 }
 
 async function check(page) {
@@ -191,12 +248,17 @@ async function post(page, file, publish) {
     else if (rest[i].startsWith('--page=')) pageKey = rest[i].slice(7);
     else if (!rest[i].startsWith('--')) args.push(rest[i]);
   }
-  const page = PAGES[pageKey];
-  if (!page) throw new Error(`Unknown --page "${pageKey}". Use one of: ${Object.keys(PAGES).join(', ')}`);
-  if (cmd === 'check') return check(page);
   if (cmd === 'extend') return extend();
-  if (cmd === 'post') return post(page, args[0] || page.posts, publish);
-  console.log('Usage: node scripts/facebook/fb.js check | extend | post [posts.json] [--publish]');
+  if (cmd === 'pages') return pages();
+  const page = resolvePage(pageKey);
+  if (cmd === 'check') return check(page);
+  if (cmd === 'scheduled') return scheduled(page);
+  if (cmd === 'post') {
+    const file = args[0] || page.posts;
+    if (!file) throw new Error(`Give a posts file for ${page.name}.`);
+    return post(page, file, publish);
+  }
+  console.log('Usage: node scripts/facebook/fb.js extend | pages | check | scheduled | post [posts.json] [--page P] [--publish]');
 })().catch((e) => {
   console.error(e.message);
   process.exit(1);
