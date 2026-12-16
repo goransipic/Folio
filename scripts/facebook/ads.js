@@ -31,7 +31,7 @@ const UTM = 'utm_source=facebook&utm_medium=paid&utm_campaign=folio_traffic';
 
 const CAMPAIGN = {
   name: 'Folio Dizajn - promet na web (HR)',
-  dailyBudget: 500, // euro cents: 5 EUR a day
+  dailyBudget: 100, // euro cents: 1 EUR a day
 };
 const ADSET = {
   name: 'Hrvatska 25-65',
