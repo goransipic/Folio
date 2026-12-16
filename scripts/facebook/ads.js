@@ -9,6 +9,7 @@
 //
 //   node scripts/facebook/ads.js check    # read-only checks
 //   node scripts/facebook/ads.js create   # create the paused campaign, ad set and ads
+//   node scripts/facebook/ads.js variants # one paused ad with all images and texts as variants
 //
 // Created ids are kept in ~/.config/folio/folio_ads_state.json, so a re-run
 // after an error continues where it stopped instead of making duplicates.
@@ -60,6 +61,24 @@ const ADS = [
     link: `${SITE}?${UTM}&utm_content=shop`,
     text: '🛒 Prodajte online 24 sata dnevno, 7 dana u tjednu.\n\nWeb trgovina s katalogom proizvoda, košaricom i online plaćanjem – već od 500 €. Javite nam se za besplatnu ponudu!',
     headline: 'Web trgovina već od 500 €',
+    description: 'Besplatna ponuda, bez obveze',
+  },
+  {
+    key: 'price',
+    name: 'Koliko kosta web stranica',
+    image: 'images/post-23.png',
+    link: `${SITE}cijene.html?${UTM}&utm_content=price`,
+    text: 'Koliko košta web stranica? 💶\n\nIzrada web stranice počinje od 100 €, a web trgovine od 500 €. Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada – ponuda je besplatna i ne obvezuje vas.',
+    headline: 'Web stranice od 100 €, trgovine od 500 €',
+    description: 'Pogledajte cijene',
+  },
+  {
+    key: 'seo',
+    name: 'SEO i dizajn od 100 EUR',
+    image: 'images/post-19.png',
+    link: `${SITE}?${UTM}&utm_content=seo`,
+    text: 'Budite vidljivi i prepoznatljivi. 🎯\n\n📈 SEO optimizacija – od 100 €: bolja vidljivost na Googleu.\n🎨 Grafički dizajn – od 100 €: logo, boje i stil koji grade povjerenje.\n\nPonuda je besplatna i ne obvezuje vas.',
+    headline: 'SEO i grafički dizajn od 100 €',
     description: 'Besplatna ponuda, bez obveze',
   },
 ];
@@ -187,9 +206,77 @@ async function create() {
   console.log('\nDone. Everything is PAUSED. Review it in Ads Manager and switch it on there.');
 }
 
-const run = { check, create }[process.argv[2]];
+// One ad with variants (dynamic creative): every image, text and headline of
+// ADS in a single ad, in its own ad set, since dynamic creative must be set when
+// an ad set is created. Meta mixes them and shows the best combinations.
+// One link for all variants. The separate ads' ad set is paused, not deleted.
+const VARIANTS = {
+  adset: 'Hrvatska 25-65 - varijante',
+  ad: 'Folio - varijante (slike i tekstovi)',
+  link: `${SITE}?${UTM}&utm_content=variants`,
+};
+
+async function variants() {
+  if (!(await check())) throw new Error('Fix the items above first; nothing was created.');
+  const all = loadState();
+  const s = all[ACCOUNT];
+  if (!s || !s.campaign || !s.ads) throw new Error('Run create first: variants reuses its campaign and images.');
+  const v = (s.variants = s.variants || {});
+  const save = () => saveState(all);
+  const hashes = ADS.map((ad) => s.ads[ad.key] && s.ads[ad.key].imageHash).filter(Boolean);
+  if (hashes.length !== ADS.length) throw new Error('Some images are not uploaded yet; run create first.');
+
+  if (!v.adset) {
+    const r = await graph('POST', `/${ACCOUNT}/adsets`, {
+      name: VARIANTS.adset,
+      campaign_id: s.campaign,
+      status: 'PAUSED',
+      billing_event: 'IMPRESSIONS',
+      optimization_goal: 'LINK_CLICKS',
+      destination_type: 'WEBSITE',
+      is_dynamic_creative: true,
+      targeting: ADSET.targeting,
+      dsa_beneficiary: ADVERTISER,
+      dsa_payor: ADVERTISER,
+    });
+    v.adset = r.id;
+    save();
+    console.log(`Created ad set ${VARIANTS.adset} (${r.id})`);
+  }
+  if (!v.creative) {
+    const r = await graph('POST', `/${ACCOUNT}/adcreatives`, {
+      name: VARIANTS.ad,
+      object_story_spec: { page_id: PAGE_ID },
+      asset_feed_spec: {
+        images: hashes.map((hash) => ({ hash })),
+        bodies: ADS.map((ad) => ({ text: ad.text })),
+        titles: ADS.map((ad) => ({ text: ad.headline })),
+        descriptions: [{ text: 'Besplatna ponuda, bez obveze' }],
+        link_urls: [{ website_url: VARIANTS.link }],
+        call_to_action_types: ['GET_QUOTE'],
+        ad_formats: ['SINGLE_IMAGE'],
+      },
+    });
+    v.creative = r.id;
+    save();
+  }
+  if (!v.ad) {
+    const r = await graph('POST', `/${ACCOUNT}/ads`, {
+      name: VARIANTS.ad,
+      adset_id: v.adset,
+      creative: { creative_id: v.creative },
+      status: 'PAUSED',
+    });
+    v.ad = r.id;
+    save();
+    console.log(`Created ad ${VARIANTS.ad} (${r.id})`);
+  }
+  console.log('\nDone. The ad set and ad are PAUSED. Switch them on, and pause the old ad set, in Ads Manager.');
+}
+
+const run = { check, create, variants }[process.argv[2]];
 if (!run) {
-  console.log('Usage: node scripts/facebook/ads.js check|create');
+  console.log('Usage: node scripts/facebook/ads.js check|create|variants');
   process.exit(1);
 }
 run().catch((e) => {
