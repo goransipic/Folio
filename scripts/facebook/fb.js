@@ -13,6 +13,7 @@
 //   node scripts/facebook/fb.js pages     # list the Pages you can post to
 //   node scripts/facebook/fb.js check     [--page P]
 //   node scripts/facebook/fb.js scheduled [--page P]   # list scheduled posts
+//   node scripts/facebook/fb.js posts [N] [--page P]   # list the N latest published posts
 //   node scripts/facebook/fb.js post [posts.json] [--page P]            # dry run
 //   node scripts/facebook/fb.js post [posts.json] [--page P] --publish
 //
@@ -182,6 +183,33 @@ async function scheduled(page) {
   }
 }
 
+// Lists published posts on the Page, newest first, with engagement counts.
+async function published(page, limit = 25) {
+  const { token } = await pageToken(page);
+  const basic = 'id,created_time,message,permalink_url,shares';
+  const reactions = ',reactions.summary(total_count).limit(0)';
+  const comments = ',comments.summary(total_count).limit(0)';
+  const get = (fields) => graph('GET', `/${page.id}/published_posts?fields=${fields}&limit=${limit}`, token);
+  // Reaction and comment counts need pages_read_engagement and
+  // pages_read_user_content. Ask for as much as the token allows.
+  let missing = '';
+  const r = await get(basic + reactions + comments)
+    .catch(() => { missing = 'comment counts (needs pages_read_user_content)'; return get(basic + reactions); })
+    .catch(() => { missing = 'reaction/comment counts (needs pages_read_user_content)'; return get(basic); });
+  const list = r.data || [];
+  console.log(`${page.name}: ${list.length} published post(s)` + (missing ? ` (no ${missing})` : ''));
+  for (const p of list) {
+    const reacts = p.reactions?.summary?.total_count ?? 0;
+    const comments = p.comments?.summary?.total_count ?? 0;
+    const shares = p.shares?.count ?? 0;
+    const stats = [p.reactions && `${reacts} reactions`, p.comments && `${comments} comments`, `${shares} shares`]
+      .filter(Boolean).join(', ');
+    console.log(`  ${p.created_time}  ${p.id}  [${stats}]`);
+    console.log(`    ${(p.message || '(no text)').split('\n')[0]}`);
+    if (p.permalink_url) console.log(`    ${p.permalink_url}`);
+  }
+}
+
 async function check(page) {
   const { token, name, via } = await pageToken(page);
   const me = await graph('GET', '/me?fields=id,name', token);
@@ -253,12 +281,13 @@ async function post(page, file, publish) {
   const page = resolvePage(pageKey);
   if (cmd === 'check') return check(page);
   if (cmd === 'scheduled') return scheduled(page);
+  if (cmd === 'posts') return published(page, Number(args[0]) || 25);
   if (cmd === 'post') {
     const file = args[0] || page.posts;
     if (!file) throw new Error(`Give a posts file for ${page.name}.`);
     return post(page, file, publish);
   }
-  console.log('Usage: node scripts/facebook/fb.js extend | pages | check | scheduled | post [posts.json] [--page P] [--publish]');
+  console.log('Usage: node scripts/facebook/fb.js extend | pages | check | scheduled | posts [N] | post [posts.json] [--page P] [--publish]');
 })().catch((e) => {
   console.error(e.message);
   process.exit(1);
