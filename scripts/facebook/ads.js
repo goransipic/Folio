@@ -206,14 +206,31 @@ async function create() {
   console.log('\nDone. Everything is PAUSED. Review it in Ads Manager and switch it on there.');
 }
 
-// One ad with variants (dynamic creative): every image, text and headline of
-// ADS in a single ad, in its own ad set, since dynamic creative must be set when
-// an ad set is created. Meta mixes them and shows the best combinations.
-// One link for all variants. The separate ads' ad set is paused, not deleted.
+// One ad with variants (dynamic creative): every image of ADS in a single ad,
+// in its own ad set, since dynamic creative must be set when an ad set is
+// created. Meta mixes images and texts freely, so the texts and headlines must
+// fit every image: none names a single service's price (v1 paired the web shop
+// image with "Web stranica od 100 EUR"). One link for all variants.
+// A running ad's images and texts cannot be changed: bump `key` and the names to
+// make a new ad set, then pause or delete the old one.
 const VARIANTS = {
-  adset: 'Hrvatska 25-65 - varijante',
-  ad: 'Folio - varijante (slike i tekstovi)',
+  key: 'variants2',
+  adset: 'Hrvatska 25-65 - varijante 2',
+  ad: 'Folio - varijante 2 (slike i tekstovi)',
   link: `${SITE}?${UTM}&utm_content=variants`,
+  bodies: [
+    'Kad netko čuje za vaš posao, prvo što napravi je – potraži vas na internetu. 🔎 Ako vas ne pronađe, pronaći će konkurenciju.\n\nIzrađujemo web stranice (od 100 €) i web trgovine (od 500 €). Zatražite besplatnu ponudu!',
+    '💻 Web stranice od 100 €\n🛒 Web trgovine od 500 €\n📈 SEO i 🎨 grafički dizajn od 100 €\n\nOpseg, cijenu i rokove dogovaramo pisanom ponudom – ponuda je besplatna i ne obvezuje vas.',
+    'Moderna web stranica ili web trgovina po vašoj mjeri – izgleda i radi dobro na mobitelu, tabletu i računalu. 📱💻\n\nJavite nam se za besplatnu ponudu.',
+    'Budite vidljivi i prepoznatljivi. 🎯 Web stranice, web trgovine, SEO optimizacija i grafički dizajn – sve na jednom mjestu.\n\nPonuda je besplatna i ne obvezuje vas.',
+  ],
+  titles: [
+    'Zatražite besplatnu ponudu',
+    'Web stranice, trgovine, SEO i dizajn',
+    'Vaš posao, vidljiv na internetu',
+    'Folio – kreativna agencija',
+  ],
+  descriptions: ['Besplatna ponuda, bez obveze'],
 };
 
 async function variants() {
@@ -221,7 +238,7 @@ async function variants() {
   const all = loadState();
   const s = all[ACCOUNT];
   if (!s || !s.campaign || !s.ads) throw new Error('Run create first: variants reuses its campaign and images.');
-  const v = (s.variants = s.variants || {});
+  const v = (s[VARIANTS.key] = s[VARIANTS.key] || {});
   const save = () => saveState(all);
   const hashes = ADS.map((ad) => s.ads[ad.key] && s.ads[ad.key].imageHash).filter(Boolean);
   if (hashes.length !== ADS.length) throw new Error('Some images are not uploaded yet; run create first.');
@@ -249,9 +266,9 @@ async function variants() {
       object_story_spec: { page_id: PAGE_ID },
       asset_feed_spec: {
         images: hashes.map((hash) => ({ hash })),
-        bodies: ADS.map((ad) => ({ text: ad.text })),
-        titles: ADS.map((ad) => ({ text: ad.headline })),
-        descriptions: [{ text: 'Besplatna ponuda, bez obveze' }],
+        bodies: VARIANTS.bodies.map((text) => ({ text })),
+        titles: VARIANTS.titles.map((text) => ({ text })),
+        descriptions: VARIANTS.descriptions.map((text) => ({ text })),
         link_urls: [{ website_url: VARIANTS.link }],
         call_to_action_types: ['GET_QUOTE'],
         ad_formats: ['SINGLE_IMAGE'],
