@@ -219,7 +219,7 @@ var e = {
 
     // START: 01 Preloader
     preLoader: function () {
-        window.onload = function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var preloader = e.select('.preloader');
             if (e.isVariableDefined(preloader)) {
                 preloader.className += ' animate__animated animate__fadeOut';
@@ -227,7 +227,7 @@ var e = {
                     preloader.style.display = 'none';
                 }, 200);
             }
-        };
+        });
     },
     // END: Preloader
 

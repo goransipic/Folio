@@ -57,21 +57,7 @@ Header END -->
       <div class="row justify-content-center mt-6">
         <div class="col-lg-10">
           <h2 class="h4 mb-4">{{blogPage.more}}</h2>
-          <div class="row g-4">
-            {{#each related}}
-            <div class="col-md-4">
-              <article class="card border h-100 blog-card">
-                <a href="{{url}}" class="blog-card-img" tabindex="-1" aria-hidden="true">
-                  <img src="{{image}}" class="card-img-top" alt="" loading="lazy" width="1080" height="1080">
-                </a>
-                <div class="card-body">
-                  <div class="small text-primary fw-bold text-uppercase mb-2">{{category}}</div>
-                  <h3 class="h6 mb-0"><a href="{{url}}" class="stretched-link text-reset">{{title}}</a></h3>
-                </div>
-              </article>
-            </div>
-            {{/each}}
-          </div>
+          {{> article-cards posts=related}}
         </div>
       </div>
       {{/if}}

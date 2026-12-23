@@ -179,6 +179,12 @@ Header START -->
             <a class="nav-link" href="./#about">{{landing.navProcess}}</a>
           </li>
 
+          {{#if blogPosts}}
+          <li class="nav-item">
+            <a class="nav-link" href="{{@root.urls.blog}}">{{blogPage.nav}}</a>
+          </li>
+          {{/if}}
+
           <li class="nav-item">
             <a class="nav-link" href="{{@root.urls.contact}}">{{contact_1}}</a>
           </li>
@@ -301,21 +307,21 @@ Header END -->
       <div class="row">
         <!-- Step 1 -->
         <div class="col-md-4 mb-5 mb-md-0">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">01</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">01</div>
           <h4>{{{step1_title}}}</h4>
           <p class="mb-0">{{step1_desc}}</p>
         </div>
 
         <!-- Step 2 -->
         <div class="col-md-4 mb-5 mb-md-0">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">02</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">02</div>
           <h4>{{{step2_title}}}</h4>
           <p class="mb-0">{{step2_desc}}</p>
         </div>
 
         <!-- Step 3 -->
         <div class="col-md-4">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">03</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">03</div>
           <h4>{{{step3_title}}}</h4>
           <p class="mb-0">{{step3_desc}}</p>
         </div>
@@ -324,6 +330,20 @@ Header END -->
   </section>
   <!-- =======================
   Steps END -->
+
+  {{#if articles}}
+  <!-- =======================
+  Latest articles START -->
+  <section class="pt-0">
+    <div class="container">
+      <h2 class="display-5 mb-5">{{blogPage.latest}}</h2>
+      {{> article-cards posts=articles}}
+      <a href="{{@root.urls.blog}}" class="btn btn-primary mt-5 mb-0">{{blogPage.all}}</a>
+    </div>
+  </section>
+  <!-- =======================
+  Latest articles END -->
+  {{/if}}
 
   <!-- =======================
   Action box START -->

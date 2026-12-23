@@ -59,17 +59,17 @@ Header END -->
       <h2 class="h3 mt-5 mb-4">{{landing.processTitle}}</h2>
       <div class="row">
         <div class="col-md-4 mb-4 mb-md-0">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">01</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">01</div>
           <h4>{{{step1_title}}}</h4>
           <p class="mb-0">{{step1_desc}}</p>
         </div>
         <div class="col-md-4 mb-4 mb-md-0">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">02</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">02</div>
           <h4>{{{step2_title}}}</h4>
           <p class="mb-0">{{step2_desc}}</p>
         </div>
         <div class="col-md-4">
-          <h2 class="display-4 mb-3 text-light-stroke text-light-shadow">03</h2>
+          <div class="h2 display-4 mb-3 text-light-stroke text-light-shadow">03</div>
           <h4>{{{step3_title}}}</h4>
           <p class="mb-0">{{step3_desc}}</p>
         </div>
@@ -84,13 +84,26 @@ Header END -->
       <div class="row">
         <div class="col-lg-8">
           {{#each page.sections}}
-          <h4 id="{{id}}" class="mt-5">{{heading}}</h4>
+          <h2 id="{{id}}" class="h4 mt-5">{{heading}}</h2>
           {{#each paragraphs}}
           <p>{{this}}</p>
           {{/each}}
+          {{#if list}}
+          <ul class="mb-3">
+            {{#each list}}
+            <li>{{this}}</li>
+            {{/each}}
+          </ul>
+          {{/if}}
+          {{#if after}}<p>{{after}}</p>{{/if}}
           {{/each}}
         </div>
       </div>
+      {{/if}}
+
+      {{#if articles}}
+      <h2 class="h4 mt-6 mb-4">{{blogPage.more}}</h2>
+      {{> article-cards posts=articles}}
       {{/if}}
 
       <div class="mt-5">

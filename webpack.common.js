@@ -6,6 +6,7 @@ const lang = require('./webpack.common-values.js');
 const {loadBlog, BlogSitemapPlugin} = require('./webpack.blog.js');
 
 const languages = lang.languages;
+const {SITE, businessJsonLd, serviceJsonLd} = require('./webpack.seo.js');
 
 // Changes on every build; appended to our own CSS and JS addresses so browsers do not keep an old copy
 const BUILD_ID = Date.now().toString(36);
@@ -32,6 +33,12 @@ const assets = [
 const pageFile = (lang, key) => {
   const name = loadJson(lang).urls[key] || `${key}.html`;
   return lang === 'hr' ? name : `${lang}/${name}`;
+};
+
+// hreflang links between the language versions of one page
+const alternates = (key) => {
+  const href = (lang) => SITE + (key === 'index' ? (lang === 'hr' ? '' : `${lang}/`) : pageFile(lang, key));
+  return [...languages.map(lang => ({lang, href: href(lang)})), {lang: 'x-default', href: href('hr')}];
 };
 
 const patterns = languages.flatMap(lang =>
@@ -75,13 +82,16 @@ module.exports = {
     ...languages.map(lang => new HtmlWebpackPlugin({
       filename: lang === 'hr' ? 'index.html' : `${lang}/index.html`,
       template: './templates/index.hbs',
-      templateParameters: () => loadJson(lang),
+      templateParameters: () => {
+        const json = loadJson(lang);
+        return {...json, alternates: alternates('index'), jsonLd: businessJsonLd(json), articles: json.blogPosts.slice(0, 3)};
+      },
       chunks: ['index'],
     })),
     ...languages.map(lang => new HtmlWebpackPlugin({
       filename: pageFile(lang, 'contact'),
       template: './templates/contact.hbs',
-      templateParameters: () => loadJson(lang),
+      templateParameters: () => ({...loadJson(lang), alternates: alternates('contact')}),
       chunks: ['contact'],
     })),
     // Text-only pages share one template; `page` is that page's block in the i18n file
@@ -90,7 +100,7 @@ module.exports = {
       template: './templates/legal.hbs',
       templateParameters: () => {
         const json = loadJson(lang);
-        return {...json, page: json[key]};
+        return {...json, page: json[key], alternates: alternates(key)};
       },
       chunks: [],
     }))),
@@ -105,7 +115,10 @@ module.exports = {
       template: './templates/page.hbs',
       templateParameters: () => {
         const json = loadJson(lang);
-        return {...json, page: json[block]};
+        const page = json[block];
+        // Articles named in the page's relatedSlugs, skipping those that are not live yet
+        const articles = (page.relatedSlugs || []).map(slug => json.blogPosts.find(p => p.slug === slug)).filter(Boolean).slice(0, 3);
+        return {...json, page, articles, alternates: alternates(file), jsonLd: page.minPrice && serviceJsonLd(json, page)};
       },
       chunks: [],
     }))),

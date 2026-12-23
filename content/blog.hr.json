@@ -577,7 +577,8 @@
       {
         "p": "Izrađujemo moderne web stranice po vašoj mjeri, prilagođene svim uređajima – već od 100 €. Ponuda je besplatna i ne obvezuje vas."
       }
-    ]
+    ],
+    "seoTitle": "Zašto vašem poslu treba web stranica"
   },
   {
     "slug": "moderna-web-stranica-po-mjeri",
@@ -604,7 +605,8 @@
       {
         "p": "Izrada web stranice počinje od 100 €. Konačna cijena ovisi o broju stranica, sadržaju i funkcionalnostima koje trebate, a dogovaramo je pisanom ponudom prije početka rada."
       }
-    ]
+    ],
+    "seoTitle": "Izrada moderne web stranice po mjeri"
   },
   {
     "slug": "sto-je-seo-optimizacija",
@@ -634,7 +636,8 @@
       {
         "p": "SEO optimizacija uključuje analizu stranice i ključnih riječi, optimizaciju sadržaja i strukture te tehničku optimizaciju – od 100 €. Javite se za besplatnu ponudu."
       }
-    ]
+    ],
+    "seoTitle": "Što je SEO optimizacija? Kratko objašnjenje"
   },
   {
     "slug": "prodajte-online-web-trgovina",
@@ -661,7 +664,8 @@
       {
         "p": "Izrađujemo skalabilne web trgovine koje mogu rasti zajedno s vašim poslovanjem. Izrada web trgovine počinje od 500 €, a konačna cijena ovisi o broju proizvoda, načinima plaćanja i funkcionalnostima koje trebate."
       }
-    ]
+    ],
+    "seoTitle": "Online prodaja: što dobivate s web trgovinom"
   },
   {
     "slug": "web-trgovina-otvorena-0-24",
@@ -681,7 +685,8 @@
       {
         "p": "Izrada web trgovine počinje od 500 €. Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada."
       }
-    ]
+    ],
+    "seoTitle": "Prednosti web trgovine: otvoreno 0–24"
   },
   {
     "slug": "seo-i-graficki-dizajn",
@@ -710,7 +715,8 @@
       {
         "p": "Konačna cijena ovisi o opsegu projekta, a ponuda je besplatna."
       }
-    ]
+    ],
+    "seoTitle": "SEO i grafički dizajn za prepoznatljiv posao"
   },
   {
     "slug": "kako-vasa-stranica-izgleda-na-mobitelu",
@@ -767,7 +773,8 @@
           "ilustracije i ikone"
         ]
       }
-    ]
+    ],
+    "seoTitle": "Grafički dizajn i prepoznatljiv brend"
   },
   {
     "slug": "kako-izgleda-izrada-web-stranice",
@@ -791,7 +798,8 @@
       {
         "p": "Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada. Opišite nam što trebate i poslat ćemo vam besplatnu ponudu."
       }
-    ]
+    ],
+    "seoTitle": "Kako izgleda izrada web stranice u 3 koraka"
   },
   {
     "slug": "koliko-kosta-web-stranica",
@@ -816,9 +824,22 @@
         ]
       },
       {
+        "h": "Trošak izrade i redovni troškovi"
+      },
+      {
+        "p": "Izrada je jednokratan trošak, a domena i hosting plaćaju se redovno, najčešće godišnje. Više o njima pročitajte u člancima [Što je domena](sto-je-domena.html) i [Što je web server i hosting](sto-je-web-server-i-hosting.html)."
+      },
+      {
+        "h": "Kako dobiti točnu ponudu"
+      },
+      {
+        "p": "Pošaljite nam kratak opis posla, popis stranica koje trebate i primjer stranice koja vam se sviđa. Kod web trgovine navedite i okvirni broj proizvoda. Detalje o uslugama pronađite na stranicama [izrada web stranica](izrada-web-stranica.html) i [izrada web trgovina](izrada-web-trgovina.html)."
+      },
+      {
         "p": "Opseg, cijenu i rokove dogovaramo pisanom ponudom prije početka rada – ponuda je besplatna i ne obvezuje vas."
       }
-    ]
+    ],
+    "seoTitle": "Koliko košta izrada web stranice?"
   },
   {
     "slug": "seo-savjet-naslov-i-opis-stranice",
@@ -848,7 +869,8 @@
       {
         "p": "Trebate pomoć? SEO optimizacija – od 100 €."
       }
-    ]
+    ],
+    "seoTitle": "SEO naslov i opis stranice: kako ih napisati"
   },
   {
     "slug": "priprema-za-web-trgovinu",
@@ -876,7 +898,8 @@
       {
         "p": "Ostalo prepustite nama – katalog, košaricu i integraciju plaćanja. Izrada web trgovine počinje od 500 €."
       }
-    ]
+    ],
+    "seoTitle": "Što pripremiti za izradu web trgovine"
   },
   {
     "slug": "brzina-web-stranice",
@@ -906,7 +929,8 @@
       {
         "p": "Izrađujemo stranice koje je lako pronaći, ugodno koristiti i jednostavno održavati."
       }
-    ]
+    ],
+    "seoTitle": "Brzina web stranice: zašto je važna"
   },
   {
     "slug": "sto-mora-imati-dobra-web-stranica",

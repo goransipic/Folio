@@ -20,25 +20,27 @@
     "more": "Pročitajte još",
     "ctaTitle": "Trebate web stranicu ili web trgovinu?",
     "ctaText": "Opišite nam što trebate i poslat ćemo vam besplatnu ponudu koja vas ni na što ne obvezuje.",
-    "ctaButton": "Zatražite ponudu"
+    "ctaButton": "Zatražite ponudu",
+    "latest": "Savjeti s bloga",
+    "all": "Svi članci"
   },
-  "title": "Folio – Kreativna Agencija | Izrada Web Stranica i Web Trgovina",
+  "title": "Izrada web stranica i web trgovina | Folio Dizajn Zagreb",
   "author": "Folio",
   "description": "Folio je kreativna agencija za izradu web stranica i web trgovina, SEO optimizaciju i grafički dizajn. Web stranice od 100 €. Zatražite besplatnu ponudu.",
   "keywords": "izrada web stranica, web trgovine, kreativna agencija, SEO optimizacija, dizajn, branding, web dizajn, Hrvatska",
   "canonical": "https://folio-dizajn.hr/",
   "home": "Početna",
-  "classicDefault": "Klasična zadana",
-  "agencyClassic": "Agencija klasična",
-  "agencyTrendy": "Agencija moderna",
+  "classicDefault": "Klasični zadani",
+  "agencyClassic": "Agencija klasik",
+  "agencyTrendy": "Agencija Trendy",
   "hot": "Novo",
-  "agencyModern": "Agencija suvremena",
-  "studioShowcase": "Izlog studija",
+  "agencyModern": "Agencija moderna",
+  "studioShowcase": "Prikaz studija",
   "creativeAgency": "Kreativna agencija",
   "digitalStudio": "Digitalni studio",
-  "portfolioShowcase": "Izlog portfelja",
+  "portfolioShowcase": "Prikaz portfolija",
   "corporate": "Korporativno",
-  "personalPortfolio": "Osobni portfelj",
+  "personalPortfolio": "Osobni portfolio",
   "about": "O nama",
   "work": "Radovi",
   "services": "Usluge",
@@ -66,27 +68,15 @@
   "languageSpanish": "Španjolski",
   "languageFrench": "Francuski",
   "languageGerman": "Njemački",
-  "contact": "Kontakt",
   "login": "Prijava",
   "demos": "Demonstracije",
   "agencyDemosHeader": "Agencijske demonstracije",
-  "classicDefault": "Klasični zadani",
-  "agencyClassic": "Agencija klasik",
-  "agencyTrendy": "Agencija Trendy",
   "hotBadge": "Vruće",
-  "agencyModern": "Agencija moderna",
-  "studioShowcase": "Prikaz studija",
   "portfolioDemosHeader": "Portfolio demonstracije",
-  "creativeAgency": "Kreativna agencija",
-  "digitalStudio": "Digitalni studio",
-  "portfolioShowcase": "Prikaz portfolija",
-  "corporate": "Korporativno",
-  "personalPortfolio": "Osobni portfolio",
   "getFreeQuoteTitle": "Zatražite besplatnu ponudu danas!",
   "getFreeQuoteText": "Za brzi odgovor i više detalja, slobodno nas kontaktirajte",
   "contactUs": "Kontaktirajte nas",
   "pages": "Stranice",
-  "about": "O nama",
   "aboutClassic": "O Classicu",
   "aboutAdvance": "Napredno o nama",
   "aboutAgency": "O agenciji",
@@ -120,7 +110,6 @@
   "blogTextReveal": "Otkrivanje teksta u blogu",
   "blogDetail": "Detalji bloga",
   "blogDetailMinimal": "Minimalni detalji bloga",
-  "contact": "Kontakt",
   "contact2": "Kontakt 2",
   "contact3": "Kontakt 3",
   "authentication": "Autentifikacija",
@@ -367,7 +356,7 @@
     "navProcess": "Kako radimo",
     "phoneHref": "tel:+385995357640",
     "email": "general@folio-dizajn.hr",
-    "title": "Web stranice i web trgovine",
+    "title": "Izrada web stranica i web trgovina",
     "text": "Po vašoj mjeri, za svaki uređaj – već od 100 €.",
     "primaryButton": "Zatražite besplatnu ponudu",
     "secondaryButton": "Pogledajte cijene",
@@ -376,10 +365,26 @@
     "whyTitle": "Zašto Folio",
     "whyText": "Stranice gradimo tako da ih je lako pronaći, ugodno koristiti i jednostavno održavati.",
     "why": [
-      {"icon": "bi-phone", "title": "Responzivan dizajn", "text": "Stranica izgleda i radi dobro na mobitelu, tabletu i računalu."},
-      {"icon": "bi-search", "title": "SEO optimizacija", "text": "Stranicu gradimo tako da je tražilice lako pronađu i razumiju."},
-      {"icon": "bi-credit-card", "title": "Integracija plaćanja", "text": "Web trgovinu povezujemo sa sustavom online plaćanja."},
-      {"icon": "bi-chat-dots", "title": "Besplatna ponuda", "text": "Javite nam se i dobit ćete ponudu koja vas ni na što ne obvezuje."}
+      {
+        "icon": "bi-phone",
+        "title": "Responzivan dizajn",
+        "text": "Stranica izgleda i radi dobro na mobitelu, tabletu i računalu."
+      },
+      {
+        "icon": "bi-search",
+        "title": "SEO optimizacija",
+        "text": "Stranicu gradimo tako da je tražilice lako pronađu i razumiju."
+      },
+      {
+        "icon": "bi-credit-card",
+        "title": "Integracija plaćanja",
+        "text": "Web trgovinu povezujemo sa sustavom online plaćanja."
+      },
+      {
+        "icon": "bi-chat-dots",
+        "title": "Besplatna ponuda",
+        "text": "Javite nam se i dobit ćete ponudu koja vas ni na što ne obvezuje."
+      }
     ],
     "processTitle": "Kako radimo",
     "ctaTitle": "Imate projekt?",
@@ -393,29 +398,45 @@
       "title": "Izrada web stranice",
       "price": "od 100 €",
       "text": "Moderna, responzivna web stranica prilagođena vašem poslovanju.",
-      "features": ["Dizajn po vašoj mjeri", "Prikaz prilagođen svim uređajima", "Jasna struktura i sadržaj"]
+      "features": [
+        "Dizajn po vašoj mjeri",
+        "Prikaz prilagođen svim uređajima",
+        "Jasna struktura i sadržaj"
+      ]
     },
     {
       "icon": "bi-shop",
       "link": "izrada-web-trgovina.html",
-      "title": "Web trgovina",
+      "title": "Izrada web trgovine",
       "price": "od 500 €",
       "text": "Skalabilna web trgovina za online prodaju vaših proizvoda ili usluga.",
-      "features": ["Katalog proizvoda i košarica", "Integracija sustava plaćanja", "Responzivan dizajn"]
+      "features": [
+        "Katalog proizvoda i košarica",
+        "Integracija sustava plaćanja",
+        "Responzivan dizajn"
+      ]
     },
     {
       "icon": "bi-bar-chart-line",
       "title": "SEO optimizacija",
       "price": "od 100 €",
       "text": "Bolja vidljivost vaše stranice na tražilicama.",
-      "features": ["Analiza stranice i ključnih riječi", "Optimizacija sadržaja i strukture", "Tehnička optimizacija"]
+      "features": [
+        "Analiza stranice i ključnih riječi",
+        "Optimizacija sadržaja i strukture",
+        "Tehnička optimizacija"
+      ]
     },
     {
       "icon": "bi-palette",
       "title": "Grafički dizajn",
       "price": "od 100 €",
       "text": "Vizualni identitet koji vaš brend čini prepoznatljivim.",
-      "features": ["Identitet brenda", "Vizualni dizajn", "Ilustracija i ikonografija"]
+      "features": [
+        "Identitet brenda",
+        "Vizualni dizajn",
+        "Ilustracija i ikonografija"
+      ]
     }
   ],
   "pricingSection": {
@@ -425,7 +446,7 @@
   },
   "servicesPage": {
     "darkHeader": true,
-    "pageTitle": "Usluge | Folio",
+    "pageTitle": "Usluge: web stranice, web trgovine, SEO i dizajn | Folio",
     "pageDescription": "Izrada web stranica i web trgovina, SEO optimizacija i grafički dizajn – usluge agencije Folio.",
     "canonical": "https://folio-dizajn.hr/usluge.html",
     "heading": "Usluge",
@@ -435,10 +456,10 @@
   },
   "pricingPage": {
     "darkHeader": true,
-    "pageTitle": "Cijene | Folio",
-    "pageDescription": "Početne cijene izrade web stranica, web trgovina, SEO optimizacije i grafičkog dizajna.",
+    "pageTitle": "Cijene izrade web stranica i web trgovina | Folio",
+    "pageDescription": "Izrada web stranice od 100 €, web trgovine od 500 €, SEO optimizacija i grafički dizajn od 100 €. Besplatna ponuda bez obveze.",
     "canonical": "https://folio-dizajn.hr/cijene.html",
-    "heading": "Cijene",
+    "heading": "Cijene izrade web stranica i web trgovina",
     "intro": "Početne cijene naših usluga.",
     "showOffers": true,
     "sections": [
@@ -454,15 +475,19 @@
     ]
   },
   "websitePage": {
-    "pageTitle": "Izrada web stranica od 100 € | Folio",
+    "pageTitle": "Izrada web stranica po mjeri – od 100 € | Folio",
     "pageDescription": "Izrada modernih, responzivnih web stranica po vašoj mjeri. Cijene od 100 €. Zatražite besplatnu ponudu.",
     "canonical": "https://folio-dizajn.hr/izrada-web-stranica.html",
-    "heading": "Izrada web stranica",
+    "heading": "Izrada web stranica po mjeri",
     "intro": "Vašu ideju pretvaramo u modernu web stranicu prilagođenu vašem poslovanju, koja dobro izgleda na svakom uređaju.",
     "price": "od 100 €",
     "priceNote": "Konačna cijena ovisi o opsegu projekta. Ponuda je besplatna.",
     "featuresTitle": "Što je uključeno",
-    "features": ["Dizajn po vašoj mjeri", "Prikaz prilagođen svim uređajima", "Jasna struktura i sadržaj"],
+    "features": [
+      "Dizajn po vašoj mjeri",
+      "Prikaz prilagođen svim uređajima",
+      "Jasna struktura i sadržaj"
+    ],
     "showSteps": true,
     "sections": [
       {
@@ -474,24 +499,56 @@
         ]
       },
       {
+        "id": "prepare",
+        "heading": "Što pripremiti prije izrade web stranice",
+        "paragraphs": [
+          "Ne trebate imati sve spremno, ali izrada ide brže ako znate:"
+        ],
+        "list": [
+          "što posjetitelj treba napraviti na stranici: nazvati, poslati upit ili kupiti",
+          "koje usluge ili proizvode želite predstaviti",
+          "koje tekstove, fotografije i logo već imate",
+          "imate li već domenu i hosting"
+        ]
+      },
+      {
+        "id": "seo",
+        "heading": "Web stranica koju Google može pronaći",
+        "paragraphs": [
+          "Svaka stranica treba vlastiti naslov i opis, jasne podnaslove i sadržaj koji odgovara na pitanja vaših kupaca. Važno je i da se dobro prikazuje na mobitelu.",
+          "Ako želite ciljano raditi na pozicijama u tražilici, uz izradu možete dogovoriti i SEO optimizaciju."
+        ]
+      },
+      {
         "id": "more",
         "heading": "Dodatne usluge",
         "paragraphs": [
           "Uz izradu web stranice nudimo i SEO optimizaciju te grafički dizajn, svaku od 100 €."
         ]
       }
+    ],
+    "schemaName": "Izrada web stranica",
+    "minPrice": "100",
+    "relatedSlugs": [
+      "vodic-kako-isplanirati-web-stranicu",
+      "koliko-kosta-web-stranica",
+      "sto-je-domena"
     ]
   },
   "webshopPage": {
-    "pageTitle": "Izrada web trgovina od 500 € | Folio",
-    "pageDescription": "Izrada web trgovina s katalogom proizvoda, košaricom i online plaćanjem. Cijene od 500 €. Zatražite besplatnu ponudu.",
+    "pageTitle": "Izrada web trgovina po mjeri – od 500 € | Folio",
+    "pageDescription": "Izrada web trgovine s katalogom proizvoda, košaricom i online plaćanjem, po mjeri vašeg poslovanja. Cijena od 500 €. Zatražite besplatnu ponudu.",
     "canonical": "https://folio-dizajn.hr/izrada-web-trgovina.html",
     "heading": "Izrada web trgovina",
     "intro": "Izrađujemo skalabilne web trgovine za online prodaju vaših proizvoda ili usluga, s integriranim sustavom plaćanja.",
     "price": "od 500 €",
     "priceNote": "Konačna cijena ovisi o opsegu projekta. Ponuda je besplatna.",
     "featuresTitle": "Što je uključeno",
-    "features": ["Katalog proizvoda i košarica", "Integracija sustava plaćanja", "Responzivan dizajn"],
+    "features": [
+      "Katalog proizvoda i košarica",
+      "Integracija sustava plaćanja",
+      "Responzivan dizajn"
+    ],
     "showSteps": true,
     "sections": [
       {
@@ -503,12 +560,55 @@
         ]
       },
       {
+        "id": "catalogue",
+        "heading": "Katalog proizvoda i košarica",
+        "paragraphs": [
+          "Dizajn web trgovine počinje od proizvoda. Kupac treba brzo pronaći što traži, vidjeti cijenu i dostupne varijante te bez zastoja doći od košarice do narudžbe, i na mobitelu i na računalu.",
+          "Za svaki proizvod trebat će naziv, opis, fotografije i cijena. Vlastiti opisi pomažu kupcima, a i tražilicama da razlikuju vašu trgovinu od drugih."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Načini plaćanja i dostava",
+        "paragraphs": [
+          "Web trgovinu povezujemo sa sustavom online plaćanja. Za kartično plaćanje potreban vam je ugovor s pružateljem usluge plaćanja. Uobičajeni načini plaćanja su:"
+        ],
+        "list": [
+          "kartično plaćanje",
+          "plaćanje pouzećem",
+          "uplata na račun"
+        ],
+        "after": "Cijenu i rok dostave kupac treba vidjeti prije narudžbe, zato ih je dobro odrediti prije početka izrade."
+      },
+      {
+        "id": "prepare",
+        "heading": "Što pripremiti za izradu web trgovine",
+        "paragraphs": [
+          "Za točnu ponudu najviše nam pomažu ovi podaci:"
+        ],
+        "list": [
+          "okvirni broj proizvoda i kategorija",
+          "imaju li proizvodi varijante, npr. veličinu ili boju",
+          "željeni načini plaćanja i dostave",
+          "imate li već domenu, logo i fotografije proizvoda",
+          "uvjeti kupnje, pravila povrata i politika privatnosti"
+        ]
+      },
+      {
         "id": "more",
         "heading": "Dodatne usluge",
         "paragraphs": [
           "Uz izradu web trgovine nudimo i SEO optimizaciju te grafički dizajn, svaku od 100 €."
         ]
       }
+    ],
+    "schemaName": "Izrada web trgovina",
+    "minPrice": "500",
+    "relatedSlugs": [
+      "vodic-kako-pokrenuti-web-trgovinu",
+      "priprema-za-web-trgovinu",
+      "web-trgovina-otvorena-0-24",
+      "prodajte-online-web-trgovina"
     ]
   },
   "terms": {
@@ -680,6 +780,8 @@
       "phoneDescription": "Nazovite nas za sva pitanja o vašem projektu.",
       "emailTitle": "general@folio-dizajn.hr",
       "emailDescription": "Za opća pitanja i partnerstva obratite nam se putem ove e-mail adrese"
-    }
+    },
+    "pageTitle": "Kontakt – besplatna ponuda za web stranicu | Folio Dizajn",
+    "pageDescription": "Javite nam se za izradu web stranice ili web trgovine. Folio Dizajn, Zagreb i Đurđevac. Telefon (099) 5357 640, general@folio-dizajn.hr."
   }
 }

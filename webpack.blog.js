@@ -61,7 +61,7 @@ function loadBlog(lang) {
     return {
       ...a,
       url,
-      pageTitle: `${a.title} | Folio blog`,
+      pageTitle: `${a.seoTitle || a.title} | Folio`,
       canonical: SITE + url,
       imageAbs: SITE + a.image,
       dateLabel: `${d}. ${months[m - 1]} ${y}.`,

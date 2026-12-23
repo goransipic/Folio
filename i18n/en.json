@@ -11,7 +11,7 @@
   "author": "Folio",
   "description": "Folio is a creative agency for websites and online stores, SEO and graphic design. Websites from €100. Request a free quote.",
   "keywords": "website development, online stores, creative agency, SEO, design, branding, web design, Croatia",
-  "canonical": "https://folio-dizajn.hr/",
+  "canonical": "https://folio-dizajn.hr/en/",
   "home": "Home",
   "classicDefault": "Classic Default",
   "agencyClassic": "Agency Classic",
@@ -29,11 +29,9 @@
   "services": "Services",
   "journal": "Journal",
   "contact": "Contact",
-
   "searchTitle": "Search",
   "searchPlaceholder": "What are you looking for?",
   "searchHint": "e.g. Template, Bootstrap, WordPress theme",
-
   "signInTitle": "Sign in to your account!",
   "signInSubtitle": "Glad to see you! Please sign in with your account.",
   "closeLabel": "Close",
@@ -45,7 +43,6 @@
   "loginButton": "Login",
   "noAccountText": "Don't have an account?",
   "signupHere": "Sign up here",
-
   "tooltipSundayClosed": "CLOSED on Sundays",
   "visitTime": "Working hours: Mon-Sat 9:00-19:00",
   "callUsNow": "Call us now",
@@ -55,27 +52,14 @@
   "languageFrench": "French",
   "languageGerman": "German",
   "login": "Login",
-
   "demos": "Demos",
   "agencyDemosHeader": "Agency Demos",
-  "classicDefault": "Classic Default",
-  "agencyClassic": "Agency Classic",
-  "agencyTrendy": "Agency Trendy",
   "hotBadge": "Hot",
-  "agencyModern": "Agency Modern",
-  "studioShowcase": "Studio Showcase",
   "portfolioDemosHeader": "Portfolio Demos",
-  "creativeAgency": "Creative Agency",
-  "digitalStudio": "Digital Studio",
-  "portfolioShowcase": "Portfolio Showcase",
-  "corporate": "Corporate",
-  "personalPortfolio": "Personal Portfolio",
   "getFreeQuoteTitle": "Get a Free Quote Today!",
   "getFreeQuoteText": "For a quick response and more details, feel free to contact us",
   "contactUs": "Contact Us",
-
   "pages": "Pages",
-  "about": "About Us",
   "aboutClassic": "About Classic",
   "aboutAdvance": "Advanced About",
   "aboutAgency": "About Agency",
@@ -109,7 +93,6 @@
   "blogTextReveal": "Blog Text Reveal",
   "blogDetail": "Blog Detail",
   "blogDetailMinimal": "Blog Detail Minimal",
-  "contact": "Contact",
   "contact2": "Contact 2",
   "contact3": "Contact 3",
   "authentication": "Authentication",
@@ -124,7 +107,6 @@
   "dropdownEnd": "Dropdown (Right)",
   "dropdownItem": "Dropdown Item",
   "dropdownStart": "Dropdown (Left)",
-
   "portfolio": "Portfolio",
   "portfolio_classics": "Classic Portfolio",
   "portfolio_classic_grid_3_col": "Classic Portfolio Grid 3 Columns",
@@ -163,7 +145,6 @@
   "scroll_appear_animation": "Scroll: Appear Animation",
   "scroll_reveal_animation": "Scroll: Reveal Animation",
   "pagination_styles": "Pagination Styles",
-
   "elements": "Elements",
   "accordion": "Accordion",
   "actionBox": "Action Box",
@@ -203,7 +184,6 @@
   "discoverFolio": "Discover Folio – easier than you think.",
   "startRightAway": "Start building your perfect website hassle-free. Get it now.",
   "purchaseFolio": "Buy Folio!",
-
   "help": "Help",
   "support": "Support",
   "supportDescription": "Contact us through our support portal",
@@ -217,21 +197,16 @@
   "changelog": "Changelog",
   "bootstrapDoc": "Bootstrap Documentation",
   "bootstrapDocDescription": "View official Bootstrap documentation",
-
   "contact_1": "Contact",
-
   "getQuote": "Get a Quote!",
-
   "facebook": "Facebook",
   "twitter": "Twitter",
   "dribbble": "Dribbble",
   "scrollDown": "Scroll Down",
   "howItWorks": "How It Works",
   "discussProject": "Let's Discuss the Project",
-
   "marketingStrategyTitle": "Redefine Your Marketing Strategy",
   "marketingStrategyDescription": "We are a creative marketing agency driven by insights and behavior. A full-service digital creative agency specialized in: Video production, web design, branding, brand strategy",
-
   "brandingInitial": "B",
   "brandingTitle": "Branding",
   "brandingItem1": "Brand Identity",
@@ -239,7 +214,6 @@
   "brandingItem3": "Visual Design",
   "brandingItem4": "Illustration and Iconography",
   "brandingItem5": "Content / Video",
-
   "graphicDesignInitial": "G",
   "graphicDesignTitle": "Graphic Design",
   "graphicDesignItem1": "Creative Concepts",
@@ -247,7 +221,6 @@
   "graphicDesignItem3": "User Experience",
   "graphicDesignItem4": "Motion Design",
   "graphicDesignItem5": "Interface Design",
-
   "developmentInitial": "D",
   "developmentTitle": "Development",
   "developmentItem1": "Back-end Development",
@@ -255,55 +228,42 @@
   "developmentItem3": "Web Development",
   "developmentItem4": "Apps and Games",
   "developmentItem5": "E-commerce",
-
   "viewAllServicesButton": "View All Services",
-
   "sectionTitle": "Our Daily Work",
   "sectionDescription": "Building a strong brand. Recognizable, striking, and consistent. Effective communication campaigns that engage your target audience.",
-
   "feature1Icon": "bi-laptop",
   "feature1Title": "Digital Development",
   "feature1Description": "Smart use of data and technology to automate your business.",
-
   "feature2Icon": "bi-bar-chart-line",
   "feature2Title": "Online Marketing",
   "feature2Description": "The right mix of resources to achieve your online goals.",
-
   "feature3Icon": "bi-shop",
   "feature3Title": "E-commerce Solutions",
   "feature3Description": "A scalable online store for selling your product or service online.",
-
   "feature4Icon": "bi-envelope-open",
   "feature4Title": "Email Campaigns",
   "feature4Description": "Effective communication campaigns that activate your target audience.",
-
   "step1_title": "Research and <br> analytics",
   "step1_desc": "The foundation of successful web design through data and user insights",
-
   "step2_title": "Design and <br> Develop",
   "step2_desc": "Creative design and technical development of websites for an outstanding online experience",
-
   "step3_title": "Testing and <br> Launch",
   "step3_desc": "Quality assurance and successful website launch for flawless performance from day one",
-
   "our_work_title": "Our Work",
   "our_work_button": "View projects",
   "our_work_image": "assets/images/about/05.jpg",
   "project_block_title": "Have a Project?",
   "project_block_button": "Get a Quote",
-
   "newsletter_title": "Latest stories in your inbox",
   "newsletter_description": "Building a strong brand. Distinctive, recognizable and consistent. Effective communication campaigns that activate your target group.",
   "newsletter_input_placeholder": "Enter your email address",
   "newsletter_button": "Subscribe",
-
   "footer_title": "Folio",
   "footer_description": "We build modern websites that grow together with your business.",
   "footer_follow_label": "Follow on:",
   "footer_follow_fb": "Fb",
   "footer_follow_tw": "Tw",
   "footer_follow_dr": "Dr",
-
   "offices_title": "Our offices",
   "office1_city": "Zagreb, Croatia (headquarters)",
   "office1_address": "Maksimir, City of Zagreb, 10000",
@@ -313,29 +273,59 @@
   "office2_phone": "(099) 5357 640",
   "call_label": "Call",
   "toll_free": "Toll-free",
-
   "useful_links_title": "Useful links",
   "left_links": [
-    {"text": "Our Work", "url": "#", "is_first": true},
-    {"text": "Develop", "url": "#"},
-    {"text": "Builder", "url": "#"},
-    {"text": "Market", "url": "#"},
-    {"text": "Support", "url": "#"}
+    {
+      "text": "Our Work",
+      "url": "#",
+      "is_first": true
+    },
+    {
+      "text": "Develop",
+      "url": "#"
+    },
+    {
+      "text": "Builder",
+      "url": "#"
+    },
+    {
+      "text": "Market",
+      "url": "#"
+    },
+    {
+      "text": "Support",
+      "url": "#"
+    }
   ],
   "right_links": [
-    {"text": "About", "url": "#", "is_first": true},
-    {"text": "Career", "url": "#", "badge": "2 Job"},
-    {"text": "Work", "url": "#"},
-    {"text": "News", "url": "#"},
-    {"text": "Contact", "url": "#"}
+    {
+      "text": "About",
+      "url": "#",
+      "is_first": true
+    },
+    {
+      "text": "Career",
+      "url": "#",
+      "badge": "2 Job"
+    },
+    {
+      "text": "Work",
+      "url": "#"
+    },
+    {
+      "text": "News",
+      "url": "#"
+    },
+    {
+      "text": "Contact",
+      "url": "#"
+    }
   ],
-
   "stay_in_touch_title": "Stay in touch",
   "newsletter_label": "Subscribe to our newsletter to receive exclusive offers.",
   "email_placeholder": "Enter email...",
   "button_text": "Join us",
   "go_up_text": "Go Up",
-
   "webestica_text": "Folio",
   "all_rights_reserved_text": "All rights reserved",
   "terms_text": "Terms",
@@ -358,10 +348,26 @@
     "whyTitle": "Why Folio",
     "whyText": "We build sites that are easy to find, pleasant to use and simple to maintain.",
     "why": [
-      {"icon": "bi-phone", "title": "Responsive design", "text": "Your site looks and works well on phones, tablets and computers."},
-      {"icon": "bi-search", "title": "SEO optimization", "text": "We build your site so search engines can find and understand it easily."},
-      {"icon": "bi-credit-card", "title": "Payment integration", "text": "We connect your online store to an online payment system."},
-      {"icon": "bi-chat-dots", "title": "Free quote", "text": "Get in touch and you will receive a quote with no obligation."}
+      {
+        "icon": "bi-phone",
+        "title": "Responsive design",
+        "text": "Your site looks and works well on phones, tablets and computers."
+      },
+      {
+        "icon": "bi-search",
+        "title": "SEO optimization",
+        "text": "We build your site so search engines can find and understand it easily."
+      },
+      {
+        "icon": "bi-credit-card",
+        "title": "Payment integration",
+        "text": "We connect your online store to an online payment system."
+      },
+      {
+        "icon": "bi-chat-dots",
+        "title": "Free quote",
+        "text": "Get in touch and you will receive a quote with no obligation."
+      }
     ],
     "processTitle": "How we work",
     "ctaTitle": "Have a project?",
@@ -375,7 +381,11 @@
       "title": "Website development",
       "price": "from €100",
       "text": "A modern, responsive website tailored to your business.",
-      "features": ["Design tailored to you", "Display adapted to every device", "Clear structure and content"]
+      "features": [
+        "Design tailored to you",
+        "Display adapted to every device",
+        "Clear structure and content"
+      ]
     },
     {
       "icon": "bi-shop",
@@ -383,21 +393,33 @@
       "title": "Online store",
       "price": "from €500",
       "text": "A scalable online store for selling your products or services.",
-      "features": ["Product catalogue and cart", "Payment system integration", "Responsive design"]
+      "features": [
+        "Product catalogue and cart",
+        "Payment system integration",
+        "Responsive design"
+      ]
     },
     {
       "icon": "bi-bar-chart-line",
       "title": "SEO optimization",
       "price": "from €100",
       "text": "Better visibility for your site in search engines.",
-      "features": ["Site and keyword analysis", "Content and structure optimization", "Technical optimization"]
+      "features": [
+        "Site and keyword analysis",
+        "Content and structure optimization",
+        "Technical optimization"
+      ]
     },
     {
       "icon": "bi-palette",
       "title": "Graphic design",
       "price": "from €100",
       "text": "A visual identity that makes your brand recognizable.",
-      "features": ["Brand identity", "Visual design", "Illustration and iconography"]
+      "features": [
+        "Brand identity",
+        "Visual design",
+        "Illustration and iconography"
+      ]
     }
   ],
   "pricingSection": {
@@ -444,7 +466,11 @@
     "price": "from €100",
     "priceNote": "The final price depends on the scope of the project. The quote is free.",
     "featuresTitle": "What is included",
-    "features": ["Design tailored to you", "Display adapted to every device", "Clear structure and content"],
+    "features": [
+      "Design tailored to you",
+      "Display adapted to every device",
+      "Clear structure and content"
+    ],
     "showSteps": true,
     "sections": [
       {
@@ -462,7 +488,9 @@
           "Alongside website development we also offer SEO optimization and graphic design, each from €100."
         ]
       }
-    ]
+    ],
+    "schemaName": "Website development",
+    "minPrice": "100"
   },
   "webshopPage": {
     "pageTitle": "Online store development from €500 | Folio",
@@ -473,7 +501,11 @@
     "price": "from €500",
     "priceNote": "The final price depends on the scope of the project. The quote is free.",
     "featuresTitle": "What is included",
-    "features": ["Product catalogue and cart", "Payment system integration", "Responsive design"],
+    "features": [
+      "Product catalogue and cart",
+      "Payment system integration",
+      "Responsive design"
+    ],
     "showSteps": true,
     "sections": [
       {
@@ -491,7 +523,9 @@
           "Alongside online store development we also offer SEO optimization and graphic design, each from €100."
         ]
       }
-    ]
+    ],
+    "schemaName": "Online store development",
+    "minPrice": "500"
   },
   "terms": {
     "pageTitle": "Terms of Use | Folio",
@@ -647,22 +681,23 @@
       }
     ]
   },
-
   "contactTranslation": {
     "canonical": "https://folio-dizajn.hr/en/contact.html",
-    "contactForm" : {
-    "title": "Don't be shy, say hi!",
-    "subtitle": "Have a question, a project? We'd love to discuss...",
-    "namePlaceholder": "Name",
-    "emailPlaceholder": "E-mail",
-    "subjectPlaceholder": "Subject",
-    "messagePlaceholder": "Message",
-    "sendButton": "Send Message"
+    "contactForm": {
+      "title": "Don't be shy, say hi!",
+      "subtitle": "Have a question, a project? We'd love to discuss...",
+      "namePlaceholder": "Name",
+      "emailPlaceholder": "E-mail",
+      "subjectPlaceholder": "Subject",
+      "messagePlaceholder": "Message",
+      "sendButton": "Send Message"
     },
     "contactInfo": {
       "phoneDescription": "Call us with any question about your project.",
       "emailTitle": "general@folio-dizajn.hr",
       "emailDescription": "For general queries and questions including partnership opportunities"
-    }
+    },
+    "pageTitle": "Contact – request a free quote | Folio",
+    "pageDescription": "Contact Folio about a website or online store. Offices in Zagreb and Đurđevac, Croatia."
   }
 }
