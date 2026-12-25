@@ -40,7 +40,7 @@ const serviceJsonLd = (json, page) => toScript({
       name: page.schemaName,
       description: page.pageDescription,
       url: page.canonical,
-      areaServed: {'@type': 'Country', name: 'Hrvatska'},
+      areaServed: page.areaCity ? {'@type': 'City', name: page.areaCity} : {'@type': 'Country', name: 'Hrvatska'},
       provider: {'@type': 'ProfessionalService', '@id': BUSINESS_ID, name: 'Folio Dizajn', url: SITE},
       offers: {'@type': 'Offer', priceSpecification: {'@type': 'PriceSpecification', minPrice: page.minPrice, priceCurrency: 'EUR'}},
     },

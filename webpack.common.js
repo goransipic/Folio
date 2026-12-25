@@ -109,8 +109,9 @@ module.exports = {
       'services': 'servicesPage',
       'pricing': 'pricingPage',
       'izrada-web-stranica': 'websitePage',
+      'izrada-web-stranica-zagreb': 'websiteZagrebPage',
       'izrada-web-trgovina': 'webshopPage',
-    }).flatMap(([file, block]) => languages.map(lang => new HtmlWebpackPlugin({
+    }).flatMap(([file, block]) => languages.filter(lang => loadJson(lang)[block]).map((lang, i, langs) => new HtmlWebpackPlugin({
       filename: pageFile(lang, file),
       template: './templates/page.hbs',
       templateParameters: () => {
@@ -118,7 +119,7 @@ module.exports = {
         const page = json[block];
         // Articles named in the page's relatedSlugs, skipping those that are not live yet
         const articles = (page.relatedSlugs || []).map(slug => json.blogPosts.find(p => p.slug === slug)).filter(Boolean).slice(0, 3);
-        return {...json, page, articles, alternates: alternates(file), jsonLd: page.minPrice && serviceJsonLd(json, page)};
+        return {...json, page, articles, alternates: langs.length > 1 ? alternates(file) : [], jsonLd: page.minPrice && serviceJsonLd(json, page)};
       },
       chunks: [],
     }))),

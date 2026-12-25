@@ -526,6 +526,17 @@
         "paragraphs": [
           "Uz izradu web stranice nudimo i SEO optimizaciju te grafički dizajn, svaku od 100 €."
         ]
+      },
+      {
+        "id": "zagreb",
+        "heading": "Trebate web stranicu za posao u Zagrebu?",
+        "paragraphs": [
+          "Lokalnim poslovanjima važno je da ih pronađu kupci iz njihova grada i kvarta."
+        ],
+        "link": {
+          "href": "izrada-web-stranica-zagreb.html",
+          "text": "Izrada web stranica u Zagrebu"
+        }
       }
     ],
     "schemaName": "Izrada web stranica",
@@ -534,6 +545,100 @@
       "vodic-kako-isplanirati-web-stranicu",
       "koliko-kosta-web-stranica",
       "sto-je-domena"
+    ]
+  },
+  "websiteZagrebPage": {
+    "pageTitle": "Izrada web stranica Zagreb – od 100 € | Folio Dizajn",
+    "pageDescription": "Izrada web stranica u Zagrebu za obrte, salone, ordinacije i male tvrtke. Stranica po mjeri koju lokalni kupci lako pronađu, od 100 €. Besplatna ponuda.",
+    "canonical": "https://folio-dizajn.hr/izrada-web-stranica-zagreb.html",
+    "heading": "Izrada web stranica u Zagrebu",
+    "intro": "Folio Dizajn je iz Zagreba, sa sjedištem u Maksimiru. Izrađujemo web stranice za lokalna poslovanja: da vas kupci iz vašeg kvarta i grada pronađu, razumiju što nudite i lako vam se jave.",
+    "price": "od 100 €",
+    "priceNote": "Konačna cijena ovisi o opsegu projekta. Ponuda je besplatna.",
+    "featuresTitle": "Što dobivate",
+    "features": [
+      "Dizajn po vašoj mjeri",
+      "Prikaz prilagođen svim uređajima",
+      "Kontakt i lokacija na vidljivom mjestu",
+      "Izravan dogovor, na hrvatskom"
+    ],
+    "sections": [
+      {
+        "id": "za-koga",
+        "heading": "Za koga izrađujemo web stranice",
+        "paragraphs": [
+          "Najviše koristi od lokalne web stranice imaju poslovanja čiji su kupci u blizini:"
+        ],
+        "list": [
+          "obrti i majstori koji rade po Zagrebu i okolici",
+          "frizerski i kozmetički saloni",
+          "ordinacije, studiji i savjetnici",
+          "kafići, restorani i male trgovine",
+          "male tvrtke kojima treba ozbiljan prvi dojam"
+        ],
+        "after": "Ne trebate veliku stranicu. Za početak su često dovoljne početna, usluge s cijenama i kontakt."
+      },
+      {
+        "id": "sto-treba",
+        "heading": "Što stranica zagrebačkog poslovanja treba imati",
+        "paragraphs": [
+          "Netko tko traži uslugu u Zagrebu obično želi brzo saznati radite li u njegovu dijelu grada, koliko to košta i kako doći do vas. Zato na stranici trebaju biti:"
+        ],
+        "list": [
+          "dijelovi grada i okolna mjesta u kojima radite",
+          "broj telefona koji se na mobitelu može nazvati jednim dodirom",
+          "radno vrijeme, adresa i karta ako vas kupci posjećuju",
+          "upute za parkiranje ili tramvaj, ako primate stranke",
+          "vlastite fotografije prostora, radova ili proizvoda",
+          "okvirne cijene ili barem jasan način da se zatraži ponuda"
+        ]
+      },
+      {
+        "id": "google",
+        "heading": "Kako vas kupci u Zagrebu pronalaze na Googleu",
+        "paragraphs": [
+          "Kad netko upiše uslugu i grad, Google često iznad običnih rezultata prikazuje kartu s nekoliko tvrtki. Za to je važan Google Business Profile, a web stranica ga dopunjuje: potvrđuje čime se bavite, gdje radite i kako vas kontaktirati.",
+          "Zato svaka usluga treba svoj jasan naslov i opis, a naziv, telefon i adresa trebaju biti jednaki na stranici i na profilu. Prvo mjesto na Googleu nitko ne može jamčiti, ali dobra osnova povećava izglede da vas ljudi pronađu."
+        ]
+      },
+      {
+        "id": "cijena",
+        "heading": "Koliko košta izrada web stranice u Zagrebu",
+        "paragraphs": [
+          "Naše cijene počinju od 100 € za web stranicu i od 500 € za web trgovinu. Na konačnu cijenu utječu broj podstranica, sadržaj i funkcionalnosti koje trebate.",
+          "Opseg, cijenu i rok dogovaramo pisanom ponudom prije početka rada. Ponuda je besplatna i ne obvezuje vas."
+        ],
+        "link": {
+          "href": "cijene.html",
+          "text": "Pogledajte sve početne cijene"
+        }
+      },
+      {
+        "id": "pocetak",
+        "heading": "Kako početi",
+        "paragraphs": [
+          "Nazovite nas ili pošaljite kratku poruku. Dovoljno je da napišete čime se bavite, u kojem dijelu Zagreba radite i što bi stranica trebala postići. Ako već imate stranicu, pošaljite nam i njezinu adresu."
+        ]
+      },
+      {
+        "id": "izvan-zagreba",
+        "heading": "Radite li i izvan Zagreba?",
+        "paragraphs": [
+          "Da. Osim u Zagrebu, prisutni smo i u Đurđevcu, a web stranice izrađujemo za klijente iz cijele Hrvatske. Sve se može dogovoriti telefonom i e-mailom."
+        ],
+        "link": {
+          "href": "izrada-web-stranica.html",
+          "text": "Više o izradi web stranica po mjeri"
+        }
+      }
+    ],
+    "schemaName": "Izrada web stranica Zagreb",
+    "areaCity": "Zagreb",
+    "minPrice": "100",
+    "relatedSlugs": [
+      "koliko-kosta-web-stranica",
+      "vodic-kako-isplanirati-web-stranicu",
+      "kupci-vas-traze-na-internetu"
     ]
   },
   "webshopPage": {
