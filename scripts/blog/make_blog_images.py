@@ -25,6 +25,10 @@ GUIDES = {
     "sto-je-css": ("light", "Vodič · CSS", "Što je CSS?", "Boje, fontovi, raspored i prilagodba mobitelu.", "🎨", None, "ring-bl"),
     "vodic-kako-isplanirati-web-stranicu": ("red", "Web stranice", "Kako isplanirati web stranicu", "Vodič u 6 koraka.", "🗺️", "od 100 €", "dot-tr"),
     "vodic-kako-pokrenuti-web-trgovinu": ("dark", "Web trgovine", "Kako pokrenuti web trgovinu", "Proizvodi, plaćanje, dostava i pravila.", "🛍️", "od 500 €", "ring-tr"),
+    "shopify-ili-woocommerce": ("light", "Web trgovine", "Shopify ili WooCommerce?", "Troškovi, održavanje i plaćanje u Hrvatskoj.", "🛒", None, "ring-bl"),
+    "koliko-traje-izrada-web-stranice": ("dark", "Kako radimo", "Koliko traje izrada web stranice?", "Što usporava izradu i kako je ubrzati.", "⏳", None, "dot-tr"),
+    "kako-odabrati-tko-ce-izraditi-web-stranicu": ("red", "Web stranice", "Tko će vam izraditi web stranicu?", "8 pitanja prije nego što prihvatite ponudu.", "🤝", None, "ring-br"),
+    "troskovi-web-stranice-nakon-izrade": ("light", "Cijene", "Koliko košta stranica nakon izrade?", "Domena, hosting i održavanje.", "📅", None, "dot-br"),
 }
 
 

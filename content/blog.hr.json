@@ -982,5 +982,298 @@
         "p": "Javite nam se na 099 5357 640 ili general@folio-dizajn.hr i dobit ćete besplatnu ponudu koja vas ni na što ne obvezuje."
       }
     ]
+  },
+  {
+    "slug": "shopify-ili-woocommerce",
+    "date": "2027-01-07",
+    "category": "Web trgovine",
+    "title": "Shopify ili WooCommerce: što odabrati?",
+    "excerpt": "Shopify je jednostavniji za vođenje, a WooCommerce daje više slobode. Usporedili smo troškove, održavanje i plaćanje u Hrvatskoj.",
+    "image": "assets/images/blog/posts/shopify-ili-woocommerce.png",
+    "cta": "izrada-web-trgovina.html",
+    "body": [
+      {
+        "p": "Ukratko: **Shopify** je dobar izbor ako želite što manje brinuti o tehnici i prihvaćate mjesečnu pretplatu. **WooCommerce** je bolji ako želite više slobode i kontrole, a imate nekoga tko će trgovinu održavati. Obje platforme mogu dobro voditi malu i srednju web trgovinu."
+      },
+      {
+        "h": "U čemu je osnovna razlika"
+      },
+      {
+        "p": "**Shopify** je usluga u najmu. Hosting, sigurnost i nadogradnje uključeni su u pretplatu, a trgovinom upravljate kroz njihovo sučelje."
+      },
+      {
+        "p": "**WooCommerce** je besplatan dodatak za WordPress. Trgovina radi na vašem [hostingu](sto-je-web-server-i-hosting.html), a za nadogradnje, sigurnosne kopije i zaštitu brinete se vi ili netko koga za to angažirate."
+      },
+      {
+        "h": "Koliko koštaju"
+      },
+      {
+        "ul": [
+          "**Shopify** – mjesečna pretplata, a po potrebi i plaćene aplikacije i tema. Troškovi su predvidljivi, ali traju dok god trgovina radi.",
+          "**WooCommerce** – sam dodatak je besplatan, ali plaćate hosting, domenu i održavanje, a ponekad i dodatke za posebne funkcije."
+        ]
+      },
+      {
+        "p": "Usporedite zato ukupan trošak za godinu ili dvije, a ne samo cijenu prvog mjeseca. Cijene i paketi se mijenjaju, pa ih prije odluke provjerite na službenim stranicama."
+      },
+      {
+        "h": "Kartično plaćanje u Hrvatskoj"
+      },
+      {
+        "p": "Shopify Payments, Shopifyjev vlastiti sustav za kartično plaćanje, od 2025. dostupan je i trgovinama u Hrvatskoj. Ako umjesto njega koristite drugog pružatelja, Shopify uz njegovu naknadu naplaćuje i svoju, ovisno o paketu."
+      },
+      {
+        "p": "WooCommerce sam ne naplaćuje postotak od prodaje. Plaćate naknadu pružatelju kartičnog plaćanja kojeg odaberete. Plaćanje pouzećem i uplata na račun mogući su na obje platforme."
+      },
+      {
+        "h": "Kada odabrati Shopify"
+      },
+      {
+        "ul": [
+          "želite sami dodavati proizvode i voditi narudžbe, bez brige o serveru",
+          "želite krenuti sa standardnim funkcijama",
+          "odgovara vam stalan mjesečni trošak"
+        ]
+      },
+      {
+        "h": "Kada odabrati WooCommerce"
+      },
+      {
+        "ul": [
+          "već imate WordPress stranicu i želite joj dodati prodaju",
+          "trebate posebne funkcije ili povezivanje s drugim sustavima",
+          "želite sami birati hosting i imati pristup svim datotekama i podacima"
+        ]
+      },
+      {
+        "tip": "Prije odluke napišite tri stvari koje trgovina mora raditi od prvog dana, npr. varijante proizvoda, dostavna služba i način izdavanja računa. Zatim provjerite kako ih rješava svaka platforma i koliko to košta."
+      },
+      {
+        "h": "Može li se poslije prijeći na drugu platformu?"
+      },
+      {
+        "p": "Može. Proizvodi i kupci obično se mogu prenijeti, ali dizajn i posebne funkcije uglavnom treba raditi ponovno. Kod selidbe je važno preusmjeriti stare adrese na nove kako ne biste izgubili posjetitelje s Googlea. Jeftinije je zato odmah dobro odabrati."
+      },
+      {
+        "p": "Niste sigurni što vam odgovara? Opišite nam što prodajete i okvirni broj proizvoda, pa ćemo vam uz ponudu reći što bismo preporučili i zašto. Što sve treba pripremiti, pročitajte u vodiču [Kako pokrenuti web trgovinu](vodic-kako-pokrenuti-web-trgovinu.html), a više o usluzi na stranici [izrada web trgovina](izrada-web-trgovina.html)."
+      }
+    ],
+    "seoTitle": "Shopify ili WooCommerce za web trgovinu?"
+  },
+  {
+    "slug": "koliko-traje-izrada-web-stranice",
+    "date": "2027-01-21",
+    "category": "Kako radimo",
+    "title": "Koliko traje izrada web stranice?",
+    "excerpt": "Rok ovisi o opsegu, ali najčešće o tome koliko su brzo spremni tekstovi i fotografije. Evo što usporava izradu i kako to izbjeći.",
+    "image": "assets/images/blog/posts/koliko-traje-izrada-web-stranice.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Ne postoji jedan rok za sve: jednostavna stranica s nekoliko podstranica gotova je puno brže od web trgovine sa stotinama proizvoda. Ali u oba slučaja izradu najčešće ne usporava programiranje, nego **čekanje na tekstove, fotografije i odluke**. To je dobra vijest, jer na to možete utjecati."
+      },
+      {
+        "h": "O čemu ovisi rok"
+      },
+      {
+        "ul": [
+          "**opseg** – koliko podstranica ili proizvoda treba izraditi",
+          "**sadržaj** – jesu li tekstovi i fotografije spremni ili ih tek treba pripremiti",
+          "**funkcije** – obrazac za upit je jednostavan, a rezervacije, plaćanje ili više jezika traže više posla",
+          "**povratne informacije** – koliko brzo pregledate prijedlog i koliko ljudi o njemu odlučuje"
+        ]
+      },
+      {
+        "h": "Što se događa u kojoj fazi"
+      },
+      {
+        "ol": [
+          "**Dogovor i ponuda** – razjasnimo cilj, opseg, cijenu i rok.",
+          "**Dizajn** – dogovorimo izgled stranice prije nego što krene izrada.",
+          "**Izrada** – stranica dobiva sadržaj i funkcije te se prilagođava mobitelu.",
+          "**Provjera i objava** – pregledamo tekstove, obrasce i brzinu, a zatim stranicu objavimo na vašoj domeni."
+        ]
+      },
+      {
+        "h": "Što najčešće usporava izradu"
+      },
+      {
+        "ul": [
+          "tekstovi koji stižu dio po dio",
+          "promjena opsega usred izrade, npr. „dodajmo i web trgovinu”",
+          "nitko ne zna pristupne podatke za domenu ili hosting",
+          "više ljudi šalje različite primjedbe na isti prijedlog"
+        ]
+      },
+      {
+        "h": "Kako ubrzati izradu"
+      },
+      {
+        "ul": [
+          "pripremite tekstove, fotografije i logo prije početka",
+          "odredite jednu osobu koja donosi odluke",
+          "primjedbe pošaljite odjednom, a ne jednu po jednu",
+          "provjerite tko vodi vašu [domenu](sto-je-domena.html) i imate li pristup",
+          "krenite s onim što je nužno, a ostalo dodajte nakon objave"
+        ]
+      },
+      {
+        "tip": "Ako stranicu trebate do određenog datuma, npr. zbog otvorenja ili početka sezone, recite to odmah u prvom upitu. Tada se opseg može prilagoditi roku."
+      },
+      {
+        "h": "Kada ćete se pojaviti na Googleu?"
+      },
+      {
+        "p": "Objava stranice i dobra pozicija na Googleu nisu isto. Google novu stranicu prvo mora pronaći, što može potrajati od nekoliko dana do nekoliko tjedana. Za dobre pozicije na traženijim pojmovima obično su potrebni mjeseci. Više o tome u članku [Što je SEO](sto-je-seo-optimizacija.html)."
+      },
+      {
+        "h": "Koji je rok za vašu stranicu?"
+      },
+      {
+        "p": "Pošaljite nam kratak opis, popis podstranica i datum do kojeg vam stranica treba. Opseg, cijenu i rok dogovaramo pisanom ponudom prije početka rada. Kako se dobro pripremiti, pročitajte u vodiču [Kako isplanirati web stranicu](vodic-kako-isplanirati-web-stranicu.html)."
+      }
+    ],
+    "seoTitle": "Koliko traje izrada web stranice?"
+  },
+  {
+    "slug": "kako-odabrati-tko-ce-izraditi-web-stranicu",
+    "date": "2027-02-04",
+    "category": "Web stranice",
+    "title": "Kako odabrati tko će vam izraditi web stranicu?",
+    "excerpt": "Osam pitanja koja vrijedi postaviti prije nego što prihvatite ponudu, i znakovi zbog kojih je bolje potražiti nekog drugog.",
+    "image": "assets/images/blog/posts/kako-odabrati-tko-ce-izraditi-web-stranicu.png",
+    "cta": "izrada-web-stranica.html",
+    "body": [
+      {
+        "p": "Ponude za istu web stranicu mogu se jako razlikovati, a iz same cijene teško je vidjeti što dobivate. Ovih osam pitanja pomoći će vam da ponude usporedite pošteno. Postavite ih svima, pa i nama."
+      },
+      {
+        "h": "8 pitanja prije nego što prihvatite ponudu"
+      },
+      {
+        "ol": [
+          "**Što je točno uključeno u cijenu?** Tražite broj podstranica, funkcije i broj krugova izmjena, napisano u ponudi.",
+          "**Na čije ime glasi domena?** Trebala bi glasiti na vas ili vašu tvrtku, a ne na izrađivača.",
+          "**Čija je stranica nakon plaćanja?** Pitajte dobivate li datoteke i pristup te možete li je preseliti drugome.",
+          "**Koliki su troškovi nakon objave?** Hosting, domena, održavanje i pretplate trebaju biti poznati unaprijed.",
+          "**Mogu li sam mijenjati sadržaj?** Ako ne možete, pitajte koliko koštaju manje izmjene.",
+          "**Je li uključena osnovna SEO priprema?** To su barem naslovi, opisi, brzina i prilagodba mobitelu.",
+          "**Mogu li vidjeti vaše radove?** Otvorite ih na mobitelu, a ne samo na slici.",
+          "**Koji je rok i što ako kasni?** Rok ovisi i o vama, pa neka bude jasno tko što i kada isporučuje."
+        ]
+      },
+      {
+        "h": "Znakovi za oprez"
+      },
+      {
+        "ul": [
+          "**„Jamčimo prvo mjesto na Googleu.”** To nitko ne može jamčiti, jer poziciju određuje Google.",
+          "ponuda ima samo ukupnu cijenu, bez popisa što je uključeno",
+          "domena i pristupi ostaju kod izrađivača",
+          "ne dobivate odgovor na pitanje o troškovima nakon objave",
+          "pritisak da odlučite odmah"
+        ]
+      },
+      {
+        "h": "Freelancer, agencija ili sam svoj majstor?"
+      },
+      {
+        "ul": [
+          "**Sami, uz gotov alat** – najniži trošak, ali trošite svoje vrijeme. Dobro za probu ili vrlo jednostavnu stranicu.",
+          "**Freelancer** – izravan dogovor s osobom koja radi stranicu. Provjerite tko uskače kad nije dostupna.",
+          "**Agencija** – više ljudi i širi raspon usluga, najčešće i viša cijena."
+        ]
+      },
+      {
+        "p": "Nijedan izbor nije uvijek najbolji. Važnije je da znate što dobivate, koliko to košta i da stranica na kraju bude vaša."
+      },
+      {
+        "h": "Je li najjeftinija ponuda loša?"
+      },
+      {
+        "p": "Ne mora biti. Jednostavna stranica ne treba biti skupa. Usporedite što je uključeno: ponuda bez teksta, prilagodbe mobitelu ili osnovnog SEO-a na kraju može koštati više od one koja je na početku izgledala skuplja. O tome što utječe na cijenu pišemo u članku [Koliko košta web stranica](koliko-kosta-web-stranica.html)."
+      },
+      {
+        "tip": "Svim izrađivačima pošaljite isti kratak opis. Tek tada možete stvarno usporediti ponude."
+      },
+      {
+        "p": "Želite li i našu ponudu za usporedbu, opišite nam što trebate. Besplatna je i ne obvezuje vas."
+      }
+    ],
+    "seoTitle": "Kome povjeriti izradu web stranice? 8 pitanja"
+  },
+  {
+    "slug": "troskovi-web-stranice-nakon-izrade",
+    "date": "2027-02-18",
+    "category": "Cijene",
+    "title": "Koliko web stranica košta nakon izrade?",
+    "excerpt": "Izrada se plaća jednom, a domena, hosting i održavanje svake godine. Evo što je obavezno, a na čemu možete uštedjeti.",
+    "image": "assets/images/blog/posts/troskovi-web-stranice-nakon-izrade.png",
+    "cta": "cijene.html",
+    "body": [
+      {
+        "p": "Izradu web stranice platite jednom, ali stranica i poslije ima troškove. Dva su gotovo uvijek obavezna: **domena i hosting**. Ostalo ovisi o tome kakvu stranicu imate i koliko toga želite raditi sami."
+      },
+      {
+        "h": "Obavezni troškovi"
+      },
+      {
+        "ul": [
+          "**Domena** – adresa vaše stranice, obično se plaća godišnje. Ako je ne obnovite, stranica i e-mail na toj domeni prestaju raditi.",
+          "**Hosting** – prostor na serveru na kojem stranica radi. Cijena ovisi o vrsti stranice i posjećenosti."
+        ]
+      },
+      {
+        "p": "HTTPS certifikat, zbog kojeg preglednik stranicu smatra sigurnom, često je uključen u hosting. Prije nego što ga posebno platite, provjerite imate li ga već."
+      },
+      {
+        "h": "Troškovi koji ovise o stranici"
+      },
+      {
+        "ul": [
+          "**Poslovni e-mail** – npr. info@vasadomena.hr, nekad uključen u hosting, a nekad zasebna usluga",
+          "**Održavanje** – nadogradnje, sigurnosne kopije i popravci",
+          "**Pretplate** – platforma za web trgovinu, plaćeni dodaci ili sustav za rezervacije",
+          "**Izmjene sadržaja** – ako ih ne radite sami",
+          "**Promocija** – SEO, oglasi i novi sadržaj, ako želite više posjetitelja"
+        ]
+      },
+      {
+        "h": "Treba li svaka stranica održavanje?"
+      },
+      {
+        "p": "Ne jednako. **Statična stranica**, koja nema bazu podataka ni dodatke, traži vrlo malo održavanja. Stranica na **WordPressu** ili sličnom sustavu treba redovite nadogradnje, jer su zastarjeli dodaci čest razlog upada na stranice. **Web trgovini** održavanje treba najviše, jer svaki kvar može zaustaviti prodaju."
+      },
+      {
+        "h": "Na čemu možete uštedjeti"
+      },
+      {
+        "ul": [
+          "ne plaćajte jači hosting nego što vam treba, jer ga kasnije možete povećati",
+          "jednom godišnje pregledajte pretplate i ukinite one koje ne koristite",
+          "naučite sami mijenjati tekstove i slike, ako to vaša stranica omogućuje"
+        ]
+      },
+      {
+        "h": "Na čemu ne treba štedjeti"
+      },
+      {
+        "ul": [
+          "**obnova domene** – uključite automatsku obnovu i pazite da je kontakt e-mail ispravan",
+          "**sigurnosne kopije** – bez njih jedna greška može značiti izradu ispočetka",
+          "**nadogradnje** – ako stranica radi na sustavu koji ih traži"
+        ]
+      },
+      {
+        "tip": "Napravite popis: domena, hosting, e-mail i pretplate. Uz svaku stavku zapišite tko je vodi, na čije je ime i kada istječe. To je pet minuta posla koje vam može spasiti stranicu."
+      },
+      {
+        "h": "Pitajte prije izrade"
+      },
+      {
+        "p": "Ukupan trošak lakše je planirati ako ga znate unaprijed. Zato uz svaku ponudu pitajte koliko će stranica koštati u prvoj, a koliko u drugoj godini. Početne cijene naših usluga pogledajte na stranici [cijene](cijene.html), a ako vam nije jasno što od navedenog trebate, slobodno nas pitajte."
+      }
+    ],
+    "seoTitle": "Troškovi održavanja web stranice godišnje"
   }
 ]
