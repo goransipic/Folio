@@ -88,7 +88,7 @@ function sendMessage({key, fields}) {
     to: MAIL_TO,
     name: `${oneLine("name")} (Folio kontakt)`,
     replyTo: value("email"),
-    subject: "Nova poruka: " + oneLine("subject"),
+    subject: `${oneLine("name")} – nova poruka: ${oneLine("subject")}`,
     body: `Ime: ${value("name")}\nEmail: ${value("email")}\nPredmet: ${value("subject")}\nVrijeme: ${sentAt}\n\n${value("message")}\n`
   });
 }
