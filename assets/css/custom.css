@@ -19,24 +19,18 @@
   50% { transform: translateY(0.5rem); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-scroll { animation: none; } }
-/* Loading screen: brand red sweeps through the word while the dots hop. The dots stay outside the
-   word because Chrome would paint moving children into its text-shaped background. */
+/* Loading screen: the word is a window onto photos that change every 0.3s.
+   photos.webp is 8 photos stacked top to bottom, one per step. */
 .preloader-text {
-  font-family: Spartan, sans-serif; font-weight: 900; font-size: clamp(1.5rem, 7vw, 2.75rem);
-  line-height: 1.6; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  font-family: Spartan, sans-serif; font-weight: 900; font-size: clamp(1.75rem, 8vw, 3rem);
+  line-height: 1.6; padding: .1em 0; text-transform: uppercase; white-space: nowrap;
+  color: transparent; background: var(--bs-dark) url(../images/loader/photos.webp) 0 0 / 100% 800%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: preloader-photos 2.4s steps(8) infinite;
 }
-.preloader-word {
-  display: inline-block; padding: .3em 0; /* room for the accent on Č */
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(90deg, var(--bs-dark) 0 40%, var(--bs-primary) 50%, var(--bs-dark) 60% 100%);
-  background-size: 300% 100%; animation: preloader-sweep 1.6s linear infinite;
-}
-.preloader-dots span { display: inline-block; color: var(--bs-primary); animation: preloader-dot 1.2s ease-in-out infinite; }
-.preloader-dots span:nth-child(2) { animation-delay: .15s; }
-.preloader-dots span:nth-child(3) { animation-delay: .3s; }
-@keyframes preloader-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@keyframes preloader-dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-.3em); } }
-@media (prefers-reduced-motion: reduce) { .preloader-word, .preloader-dots span { animation: none; } }
+/* 8/7 of the way down, so the 8 steps land exactly on the 8 photos */
+@keyframes preloader-photos { to { background-position: 0 114.2857%; } }
+@media (prefers-reduced-motion: reduce) { .preloader-text { animation: none; } }
 /* In-page links (#services, #pricing, #about) stop just below the fixed header instead of under it.
    The homepage header floats over the hero and takes no room, so the spacer the theme inserts once
    the header sticks would only shift the page by the header's height. */
