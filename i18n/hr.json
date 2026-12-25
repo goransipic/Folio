@@ -282,13 +282,10 @@
   "footer_follow_fb": "Fb",
   "footer_follow_tw": "Tw",
   "footer_follow_dr": "Dr",
-  "offices_title": "Naše poslovnice",
+  "offices_title": "Gdje smo",
   "office1_city": "Zagreb, Hrvatska (sjedište)",
   "office1_address": "Maksimir, Grad Zagreb, 10000",
   "office1_phone": "(099) 5357 640",
-  "office2_city": "Đurđevac, Hrvatska",
-  "office2_address": "Jelačića 1, Đurđevac, 48350",
-  "office2_phone": "(099) 5357 640",
   "call_label": "Poziv",
   "toll_free": "besplatan broj",
   "useful_links_title": "Korisni linkovi",
@@ -624,7 +621,7 @@
         "id": "izvan-zagreba",
         "heading": "Radite li i izvan Zagreba?",
         "paragraphs": [
-          "Da. Osim u Zagrebu, prisutni smo i u Đurđevcu, a web stranice izrađujemo za klijente iz cijele Hrvatske. Sve se može dogovoriti telefonom i e-mailom."
+          "Da. Sjedište nam je u Zagrebu, a web stranice izrađujemo za klijente iz cijele Hrvatske. Sve se može dogovoriti telefonom i e-mailom."
         ],
         "link": {
           "href": "izrada-web-stranica.html",
@@ -888,6 +885,6 @@
       "emailDescription": "Za opća pitanja i partnerstva obratite nam se putem ove e-mail adrese"
     },
     "pageTitle": "Kontakt – besplatna ponuda za web stranicu | Folio Dizajn",
-    "pageDescription": "Javite nam se za izradu web stranice ili web trgovine. Folio Dizajn, Zagreb i Đurđevac. Telefon (099) 5357 640, general@folio-dizajn.hr."
+    "pageDescription": "Javite nam se za izradu web stranice ili web trgovine. Folio Dizajn, Zagreb. Telefon (099) 5357 640, general@folio-dizajn.hr."
   }
 }

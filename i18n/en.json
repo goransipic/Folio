@@ -265,13 +265,10 @@
   "footer_follow_fb": "Fb",
   "footer_follow_tw": "Tw",
   "footer_follow_dr": "Dr",
-  "offices_title": "Our offices",
+  "offices_title": "Where we are",
   "office1_city": "Zagreb, Croatia (headquarters)",
   "office1_address": "Maksimir, City of Zagreb, 10000",
   "office1_phone": "(099) 5357 640",
-  "office2_city": "Đurđevac, Croatia",
-  "office2_address": "Ban Jelačić Street 1, Đurđevac, Koprivnica-Križevci County, 48350",
-  "office2_phone": "(099) 5357 640",
   "call_label": "Call",
   "toll_free": "Toll-free",
   "useful_links_title": "Useful links",
@@ -699,6 +696,6 @@
       "emailDescription": "For general queries and questions including partnership opportunities"
     },
     "pageTitle": "Contact – request a free quote | Folio",
-    "pageDescription": "Contact Folio about a website or online store. Offices in Zagreb and Đurđevac, Croatia."
+    "pageDescription": "Contact Folio about a website or online store. Based in Zagreb, Croatia."
   }
 }

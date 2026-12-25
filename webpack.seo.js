@@ -23,10 +23,7 @@ const businessJsonLd = (json) => toScript({
       description: json.description,
       telephone: json.landing.phoneHref.replace('tel:', ''),
       email: json.landing.email,
-      address: [
-        {'@type': 'PostalAddress', addressLocality: 'Zagreb', postalCode: '10000', addressCountry: 'HR'},
-        {'@type': 'PostalAddress', streetAddress: 'Jelačića 1', addressLocality: 'Đurđevac', postalCode: '48350', addressCountry: 'HR'},
-      ],
+      address: {'@type': 'PostalAddress', addressLocality: 'Zagreb', postalCode: '10000', addressCountry: 'HR'},
       areaServed: {'@type': 'Country', name: 'Hrvatska'},
     },
   ],
