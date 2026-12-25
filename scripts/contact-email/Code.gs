@@ -3,7 +3,7 @@
 // Install: paste this file and appsscript.json into a script.google.com project, run setup() once.
 
 const PROJECT_ID = "folio-af776";
-const MAIL_TO = "general@folio-dizajn.hr";
+const MAIL_TO = "dizajnfolio@gmail.com";
 const CHECK_EVERY_MINUTES = 5;
 const LAST_KEY = "lastCreateTime";
 
