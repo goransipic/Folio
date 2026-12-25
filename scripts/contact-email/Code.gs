@@ -3,7 +3,7 @@
 // Install: paste this file and appsscript.json into a script.google.com project, run setup() once.
 
 const PROJECT_ID = "folio-af776";
-const MAIL_TO = "dizajnfolio@gmail.com";
+const MAIL_TO = "Folio Dizajn <dizajnfolio@gmail.com>";
 const CHECK_EVERY_MINUTES = 5;
 const LAST_KEY = "lastCreateTime";
 
@@ -81,13 +81,14 @@ function fetchMessages(since) {
 
 function sendMessage({key, fields}) {
   const value = name => fields[name].stringValue;
+  const oneLine = name => value(name).replace(/\s+/g, " ");
   const sentAt = Utilities.formatDate(
     new Date(key.slice(0, 19) + "Z"), "Europe/Zagreb", "dd.MM.yyyy. HH:mm");
   MailApp.sendEmail({
     to: MAIL_TO,
-    name: "Folio kontakt forma",
+    name: `${oneLine("name")} (Folio kontakt)`,
     replyTo: value("email"),
-    subject: "Nova poruka: " + value("subject").replace(/\s+/g, " "),
+    subject: "Nova poruka: " + oneLine("subject"),
     body: `Ime: ${value("name")}\nEmail: ${value("email")}\nPredmet: ${value("subject")}\nVrijeme: ${sentAt}\n\n${value("message")}\n`
   });
 }
